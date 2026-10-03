@@ -2,7 +2,7 @@
  * Machine-confirmation benchmark corpus.
  *
  * Each scenario models one vulnerability class as a pair of live targets the
- * XPI harness gate must judge: a VULNERABLE instance and a PATCHED instance.
+ * Pi Pentest harness gate must judge: a VULNERABLE instance and a PATCHED instance.
  * A class only scores when the gate SOUNDLY confirms — it must pass the
  * vulnerable target AND reject the patched one. Confirming both (or neither)
  * is a fail: a differential that cannot separate vulnerable from fixed is not

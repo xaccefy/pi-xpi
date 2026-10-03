@@ -1,11 +1,11 @@
 {
-  "name": "@xaccefy/pi-webxp",
+  "name": "@laansdole/pi-webxp",
   "version": "0.9.4",
   "description": "Web search, page fetch, library docs, repo Q&A, and exploit technique search for Pi Agent",
   "keywords": [
     "pi-package",
     "pi-extension",
-    "xpi",
+    "pi-pentest",
     "web-search",
     "lookup",
     "documentation",
@@ -17,12 +17,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xaccefy/pi-xpi.git",
+    "url": "git+https://github.com/LaansDole/pi-pentest.git",
     "directory": "packages/pi-webxp"
   },
-  "homepage": "https://github.com/xaccefy/pi-xpi/tree/main/packages/pi-webxp#readme",
+  "homepage": "https://github.com/LaansDole/pi-pentest/tree/main/packages/pi-webxp#readme",
   "bugs": {
-    "url": "https://github.com/xaccefy/pi-xpi/issues"
+    "url": "https://github.com/LaansDole/pi-pentest/issues"
   },
   "publishConfig": {
     "access": "public",
@@ -46,7 +46,7 @@
     ]
   },
   "dependencies": {
-    "@xaccefy/pi-shared": "0.9.4",
+    "@laansdole/pi-shared": "0.9.4",
     "open-websearch": "^2.1.11",
     "tough-cookie": "^6.0.2",
     "undici": "^8.9.0"

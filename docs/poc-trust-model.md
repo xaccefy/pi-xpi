@@ -4,7 +4,7 @@
 
 ## 1. TL;DR
 
-Exit status, stdout, and `evidence.json` are inputs to confirmation, not proof. For a direct-response finding, XPI promotes only after the harness sends one immutable request template to both the case target and a distinct control origin, evaluates the same non-empty predicates against both responses, and observes `target_only`. For reflection-capable requests, the harness can additionally inject a fresh unpredictable token after the PoC exits and require target-only reflection. The response status, body hash, byte count, final URL, matcher result, and redacted canary result are recorded by the harness.
+Exit status, stdout, and `evidence.json` are inputs to confirmation, not proof. For a direct-response finding, Pi Pentest promotes only after the harness sends one immutable request template to both the case target and a distinct control origin, evaluates the same non-empty predicates against both responses, and observes `target_only`. For reflection-capable requests, the harness can additionally inject a fresh unpredictable token after the PoC exits and require target-only reflection. The response status, body hash, byte count, final URL, matcher result, and redacted canary result are recorded by the harness.
 
 The governing rule is:
 
@@ -52,7 +52,7 @@ What remains unverified: semantic impact, whether the selected predicate is stro
 
 In DARPA's Cyber Grand Challenge and its successor AIxCC, a Proof of Vulnerability is not a script that asserts success. It is an **input** (bytes, or an XML description of input). Verification is: the **judge** re-runs the *target binary* with that input and observes the abnormal execution itself — crash, sanitizer report, register/memory state. The CRS's claims are never trusted; the judge's own run is the verdict. AIxCC also penalized wrong submissions via an accuracy multiplier — noise was economically punished.
 
-Transferable lesson: **separate PoV authorship from PoV execution, and make the judge's own observation of target state the verdict.** Where the target is a local replica (which XPI's sandbox already supports), the judge can absolutely re-run the target.
+Transferable lesson: **separate PoV authorship from PoV execution, and make the judge's own observation of target state the verdict.** Where the target is a local replica (which Pi Pentest's sandbox already supports), the judge can absolutely re-run the target.
 
 ### 4.2 Interactsh / OAST — server-owned evidence channel
 
@@ -60,7 +60,7 @@ Interactsh (projectdiscovery) is the standard OAST (out-of-band) verifier: the c
 
 Transferable lesson: **the evidence channel must be outside the script's write path.** The harness runs its own listener; a per-run random token is injected via env; the verdict is "did MY listener log an interaction with THIS token" — read from the listener's own state, never from PoC stdout.
 
-Interactsh's known limitation (relevant to us): it cannot by itself distinguish "the *target* made the interaction" from "the *attacker* made the interaction" when both share network egress. It mitigates with rich interaction metadata (source IP, User-Agent, DNS resolver, request shape). For XPI there is a hard fix available for sandboxed targets — the three-box model, §6.1.
+Interactsh's known limitation (relevant to us): it cannot by itself distinguish "the *target* made the interaction" from "the *attacker* made the interaction" when both share network egress. It mitigates with rich interaction metadata (source IP, User-Agent, DNS resolver, request shape). For Pi Pentest there is a hard fix available for sandboxed targets — the three-box model, §6.1.
 
 ### 4.3 Nuclei matchers — tool owns the fetch, author supplies only the predicate
 
@@ -74,7 +74,7 @@ Canarytokens and similar systems plant a **secret the judge knows** (a unique to
 
 ### 4.5 Empirical grounding: LLM pentest self-reporting is unreliable
 
-The SoK "Hackers or Hallucinators? A Comprehensive Analysis of LLM-Based Automated Penetration Testing" (arXiv:2604.05719) reviewed 13 open-source AutoPT frameworks, ran 1,500+ execution logs under a unified benchmark, manually reviewed by 15+ researchers over four months. Its premise — and the literature it surveys — is that LLM frameworks routinely *report success without demonstrated impact*; distinguishing real findings from hallucinations is the central unsolved problem of the field. XPI's gate is one of the more honest attempts in this space, but its confirmation step inherits exactly this weakness: the verifier and the verified share one brain.
+The SoK "Hackers or Hallucinators? A Comprehensive Analysis of LLM-Based Automated Penetration Testing" (arXiv:2604.05719) reviewed 13 open-source AutoPT frameworks, ran 1,500+ execution logs under a unified benchmark, manually reviewed by 15+ researchers over four months. Its premise — and the literature it surveys — is that LLM frameworks routinely *report success without demonstrated impact*; distinguishing real findings from hallucinations is the central unsolved problem of the field. Pi Pentest's gate is one of the more honest attempts in this space, but its confirmation step inherits exactly this weakness: the verifier and the verified share one brain.
 
 ## 5. The design principle
 
@@ -84,7 +84,7 @@ A confirmation is machine-judged to the degree that the harness owns:
 2. **The secret** — the thing whose appearance proves the effect (interaction token, canary value, planted file content). If the secret is chosen by the model, the model can print it unconditionally.
 3. **Predicate execution** — the code that decides pass/fail (matcher on harness-fetched response, log query, file comparison). If the "predicate" is `output.includes(marker)` where the model chose the marker, the model chose the bar.
 
-Current XPI direct-response tier: the harness owns evidence acquisition and predicate execution for both target and control, including connect-time DNS pinning. The main-agent-authored PoC owns predicate definition, and the main agent reviews its semantic strength before commit. For reflection, the harness also owns a post-PoC random secret and checks target-only appearance. XPI does not yet own a source-separated OOB channel or a general file/account/state oracle.
+Current Pi Pentest direct-response tier: the harness owns evidence acquisition and predicate execution for both target and control, including connect-time DNS pinning. The main-agent-authored PoC owns predicate definition, and the main agent reviews its semantic strength before commit. For reflection, the harness also owns a post-PoC random secret and checks target-only appearance. Pi Pentest does not yet own a source-separated OOB channel or a general file/account/state oracle.
 
 ## 6. Remaining design — per bug class
 
@@ -149,4 +149,4 @@ Do these in order:
 - ProjectDiscovery Interactsh — server-side OOB interaction logs as evidence. https://github.com/projectdiscovery/interactsh
 - Nuclei — tool-executed matchers on tool-fetched responses. https://docs.projectdiscovery.io/templates/protocols/http
 - Hackers or Hallucinators? A Comprehensive Analysis of LLM-Based Automated Penetration Testing. https://arxiv.org/abs/2604.05719
-- XPI internal: `.review-output/trustchain.md` (prior adversarial review, same conclusion), `packages/pi-casefile/src/index.ts` (PromoteFinding), `src/poc-runner.ts`, `src/ledger.ts` (promoteFindingResult).
+- Pi Pentest internal: `.review-output/trustchain.md` (prior adversarial review, same conclusion), `packages/pi-casefile/src/index.ts` (PromoteFinding), `src/poc-runner.ts`, `src/ledger.ts` (promoteFindingResult).

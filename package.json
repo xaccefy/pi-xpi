@@ -1,11 +1,11 @@
 {
-  "name": "@xaccefy/pi-xpi",
+  "name": "@laansdole/pi-pentest",
   "version": "0.9.4",
-  "description": "XPI — offensive security tools for Pi Agent. Casefile tracking, web search, library docs, exploit technique search, and todo tracking.",
+  "description": "Pi Pentest — offensive security tools for Pi Agent. Casefile tracking, web search, library docs, exploit technique search, and todo tracking.",
   "keywords": [
     "pi-package",
     "pi-extension",
-    "xpi",
+    "pi-pentest",
     "security",
     "bug-bounty",
     "pentest",
@@ -17,11 +17,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xaccefy/pi-xpi.git"
+    "url": "git+https://github.com/LaansDole/pi-pentest.git"
   },
-  "homepage": "https://github.com/xaccefy/pi-xpi#readme",
+  "homepage": "https://github.com/LaansDole/pi-pentest#readme",
   "bugs": {
-    "url": "https://github.com/xaccefy/pi-xpi/issues"
+    "url": "https://github.com/LaansDole/pi-pentest/issues"
   },
   "workspaces": [
     "packages/*"
@@ -60,7 +60,7 @@
     }
   },
   "dependencies": {
-    "@xaccefy/pi-shared": "0.9.4",
+    "@laansdole/pi-shared": "0.9.4",
     "open-websearch": "^2.1.11",
     "tough-cookie": "^6.0.2",
     "undici": "^8.9.0"

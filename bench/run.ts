@@ -131,7 +131,7 @@ export async function runBench(): Promise<BenchReport> {
 
 function scoreboard(report: BenchReport): string {
   const lines: string[] = [];
-  lines.push("XPI machine-confirmation benchmark — sound-confirm recall by vuln class");
+  lines.push("Pi Pentest machine-confirmation benchmark — sound-confirm recall by vuln class");
   lines.push("=".repeat(72));
   for (const r of report.results) {
     const mark = r.sound ? "PASS" : "FAIL";

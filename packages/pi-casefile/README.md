@@ -5,10 +5,10 @@ Local security case book for Pi Agent. Keeps your guesses → proven findings be
 ## Install
 
 ```bash
-pi install npm:@xaccefy/pi-casefile
+pi install npm:@laansdole/pi-casefile
 ```
 
-Or via the XPI umbrella package: `pi install npm:@xaccefy/pi-xpi`
+Or via the Pi Pentest umbrella package: `pi install npm:@laansdole/pi-pentest`
 
 ## XP mode (default OFF)
 

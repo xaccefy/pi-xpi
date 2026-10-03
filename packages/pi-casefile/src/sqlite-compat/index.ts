@@ -13,7 +13,7 @@ try {
     DatabaseSyncConstructor = (_require("node:sqlite") as any).DatabaseSync;
   } catch (e) {
     throw new Error(
-      "XPI requires bun:sqlite (Bun runtime) or node:sqlite (Node >= 22.5). " +
+      "Pi Pentest requires bun:sqlite (Bun runtime) or node:sqlite (Node >= 22.5). " +
         `Neither SQLite backend is available: ${(e as Error).message}`,
     );
   }

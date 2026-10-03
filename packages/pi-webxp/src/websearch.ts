@@ -10,7 +10,7 @@ import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Text } from "@earendil-works/pi-tui";
-import { abortableSleep } from "@xaccefy/pi-shared";
+import { abortableSleep } from "@laansdole/pi-shared";
 import { Type } from "typebox";
 import { assertPublicDns, isPublicHttpHost } from "./network-safety.ts";
 

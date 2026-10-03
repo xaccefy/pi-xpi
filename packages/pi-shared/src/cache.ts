@@ -1,7 +1,7 @@
 /**
  * Bounded TTL + LRU cache with singleflight coalescing.
  *
- * Shared across XPI packages so a bug fix lands once. Kept dependency-free
+ * Shared across Pi Pentest packages so a bug fix lands once. Kept dependency-free
  * (no typebox, no host types) so any extension can import it.
  */
 import { setTimeout as nodeDelay } from "node:timers/promises";

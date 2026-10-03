@@ -1,11 +1,11 @@
 {
-  "name": "@xaccefy/pi-casefile",
+  "name": "@laansdole/pi-casefile",
   "version": "0.9.4",
   "description": "Offensive security case tracker for Pi Agent — bug bounties, CTFs, security audits",
   "keywords": [
     "pi-package",
     "pi-extension",
-    "xpi",
+    "pi-pentest",
     "security",
     "bug-bounty",
     "ctf",
@@ -15,12 +15,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xaccefy/pi-xpi.git",
+    "url": "git+https://github.com/LaansDole/pi-pentest.git",
     "directory": "packages/pi-casefile"
   },
-  "homepage": "https://github.com/xaccefy/pi-xpi/tree/main/packages/pi-casefile#readme",
+  "homepage": "https://github.com/LaansDole/pi-pentest/tree/main/packages/pi-casefile#readme",
   "bugs": {
-    "url": "https://github.com/xaccefy/pi-xpi/issues"
+    "url": "https://github.com/LaansDole/pi-pentest/issues"
   },
   "scripts": {
     "test": "bun test test",
@@ -49,7 +49,7 @@
   ],
   "main": "src/index.ts",
   "dependencies": {
-    "@xaccefy/pi-shared": "0.9.4",
+    "@laansdole/pi-shared": "0.9.4",
     "undici": "^8.9.0"
   },
   "pi": {

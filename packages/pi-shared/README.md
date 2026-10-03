@@ -1,6 +1,6 @@
 # pi-shared
 
-Internal shared utilities for XPI packages. Not intended for direct consumption.
+Internal shared utilities for Pi Pentest packages. Not intended for direct consumption.
 
 ## Exports
 
@@ -10,5 +10,5 @@ Internal shared utilities for XPI packages. Not intended for direct consumption.
 ## Usage
 
 ```ts
-import { TtlLruCache } from "@xaccefy/pi-shared";
+import { TtlLruCache } from "@laansdole/pi-shared";
 ```

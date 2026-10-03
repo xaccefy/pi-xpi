@@ -1,10 +1,10 @@
-# XPI Guide
+# Pi Pentest Guide
 
 Full reference: tools, configuration, pipeline, and development. The root [README](../README.md) is the short overview.
 
 ## Hosts: Pi Agent and OMP
 
-XPI runs on **Pi Agent** (`@earendil-works/pi-coding-agent`) and its fork **OMP** (`@oh-my-pi/pi-coding-agent`, binary `omp`). The same extension code, tools, ledger, and XP-mode workflow are used on both:
+Pi Pentest runs on **Pi Agent** (`@earendil-works/pi-coding-agent`) and its fork **OMP** (`@oh-my-pi/pi-coding-agent`, binary `omp`). The same extension code, tools, ledger, and XP-mode workflow are used on both:
 
 - **Extensions** — both hosts read the `pi` field in `package.json` (OMP also accepts an `omp` field; `plugin.json` is the Agent Plugins manifest OMP uses for skills).
 - **Skills** — `skills/cyberwf`, `skills/web-pentest`, `skills/casefile` load on both hosts (OMP via the Agent Plugins provider).
@@ -74,7 +74,7 @@ See `skills/cyberwf/SKILL.md` for the full stage machine and API.
 
 ## Code search (ast-grep)
 
-XPI uses [ast-grep](https://ast-grep.github.io) (`pi-ast-grep`) for **structural** code search — it parses source to a syntax tree and matches by code shape, so a query like "every `eval($X)` call" or "SQL built from string concatenation" hits real call sites, not comments and strings. This is the layer a security audit actually needs: precise sink enumeration and call-chain walking, with far fewer false positives and misses than text grep.
+Pi Pentest uses [ast-grep](https://ast-grep.github.io) (`pi-ast-grep`) for **structural** code search — it parses source to a syntax tree and matches by code shape, so a query like "every `eval($X)` call" or "SQL built from string concatenation" hits real call sites, not comments and strings. This is the layer a security audit actually needs: precise sink enumeration and call-chain walking, with far fewer false positives and misses than text grep.
 
 `install.sh` installs the `pi-ast-grep` extension plus the `ast-grep` binary it wraps (`npm i -g @ast-grep/cli`, or `cargo install ast-grep`). No env var or override mode — it registers a distinct `ast_grep` tool with `run` (ad-hoc pattern) and `scan` (rule-based) modes across TypeScript, JavaScript, Python, Rust, Go, and more. It is read-only (no rewrite).
 
@@ -83,7 +83,7 @@ Structural search does **not** replace lexical search. Text patterns (error stri
 ## Structure
 
 ```
-pi-xpi/
+pi-pentest/
 ├── agents/                  # auditor, tracer, skeptic, chain
 ├── packages/
 │   ├── pi-casefile          # ledger, poc-runner, workflow, scratchpad

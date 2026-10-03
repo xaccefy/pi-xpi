@@ -67,7 +67,7 @@ function embeddedMappedIpv4(words: number[]): string | undefined {
 }
 
 /**
- * Conservative SSRF boundary classifier shared by every XPI HTTP path.
+ * Conservative SSRF boundary classifier shared by every Pi Pentest HTTP path.
  * Transition/tunnel ranges are rejected instead of trusting an embedded IPv4
  * address that a later resolver or network stack may interpret differently.
  */

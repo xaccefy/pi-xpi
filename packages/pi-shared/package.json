@@ -1,22 +1,22 @@
 {
-  "name": "@xaccefy/pi-shared",
+  "name": "@laansdole/pi-shared",
   "version": "0.9.4",
-  "description": "Shared utilities for XPI packages — bounded TTL/LRU cache with singleflight, abortable sleep",
+  "description": "Shared utilities for Pi Pentest packages — bounded TTL/LRU cache with singleflight, abortable sleep",
   "keywords": [
     "pi-package",
-    "xpi",
+    "pi-pentest",
     "internal"
   ],
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xaccefy/pi-xpi.git",
+    "url": "git+https://github.com/LaansDole/pi-pentest.git",
     "directory": "packages/pi-shared"
   },
-  "homepage": "https://github.com/xaccefy/pi-xpi/tree/main/packages/pi-shared#readme",
+  "homepage": "https://github.com/LaansDole/pi-pentest/tree/main/packages/pi-shared#readme",
   "bugs": {
-    "url": "https://github.com/xaccefy/pi-xpi/issues"
+    "url": "https://github.com/LaansDole/pi-pentest/issues"
   },
   "publishConfig": {
     "access": "public",

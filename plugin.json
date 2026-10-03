@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "pi-xpi",
+  "name": "pi-pentest",
   "version": "0.9.4",
-  "description": "XPI — offensive security tools for Pi Agent and OMP (fork): casefile ledger with honest-PoC gates, web lookup, exploit technique search, and todo tracking.",
+  "description": "Pi Pentest — offensive security tools for Pi Agent and OMP (fork): casefile ledger with honest-PoC gates, web lookup, exploit technique search, and todo tracking.",
   "license": "MIT",
   "keywords": [
     "pi-package",
     "pi-extension",
-    "xpi",
+    "pi-pentest",
     "security",
     "bug-bounty",
     "pentest",

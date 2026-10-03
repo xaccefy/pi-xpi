@@ -12,7 +12,7 @@ describe("release publisher", () => {
       calls.push({ args, cwd, stdio });
       if (args[0] === "view") {
         const requestedVersion = args[1].slice(args[1].lastIndexOf("@") + 1);
-        return args[1].startsWith("@xaccefy/pi-shared@")
+        return args[1].startsWith("@laansdole/pi-shared@")
           ? { status: 0, stdout: `${JSON.stringify(requestedVersion)}\n`, stderr: "" }
           : { status: 1, stdout: "", stderr: "npm error code E404" };
       }
@@ -35,7 +35,7 @@ describe("release publisher", () => {
   it("does not treat registry or authentication failures as a missing version", () => {
     assert.throws(
       () =>
-        versionAlreadyPublished("@xaccefy/pi-shared", "0.9.0", publishDirs[0], () => ({
+        versionAlreadyPublished("@laansdole/pi-shared", "0.9.0", publishDirs[0], () => ({
           status: 1,
           stdout: "",
           stderr: "npm error code E401 unauthorized",

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install a source checkout of XPI on Pi Agent or its OMP fork.
+# Install a source checkout of Pi Pentest on Pi Agent or its OMP fork.
 #
 #   ./install.sh            # install on whichever host is in PATH (pi preferred, else omp)
 #   ./install.sh --omp      # force the OMP host (needs `omp` in PATH)
@@ -38,7 +38,7 @@ if [[ -z "$HOST" ]]; then
   exit 1
 fi
 
-echo "Installing XPI from $ROOT_DIR on host: $HOST"
+echo "Installing Pi Pentest from $ROOT_DIR on host: $HOST"
 
 if [[ "$HOST" == "omp" ]]; then
   OMP_BIN="$(command -v omp)"
@@ -49,7 +49,7 @@ if [[ "$HOST" == "omp" ]]; then
   # files that already exist so a customized agent is never clobbered.
   AGENTS_DIR="${OMP_AGENTS_DIR:-$HOME/.omp/agent/agents}"
   mkdir -p "$AGENTS_DIR"
-  # Exact retired-agent allowlist: upgrades remove only unchanged files XPI
+  # Exact retired-agent allowlist: upgrades remove only unchanged files Pi Pentest
   # previously installed and has deliberately dropped. Same-named customized
   # user agents are preserved.
   file_sha256() {
@@ -106,8 +106,8 @@ if [[ "$HOST" == "omp" ]]; then
   echo "Optional environment variables:"
   echo "  export PREVIEW_IS_API_KEY=\"rk_yourkeyhere\"  # https://preview.is"
   echo
-  echo "XPI installed on OMP. Use /xp for the bounded swarm pipeline, or /xp lite for single-agent mode."
-  echo "OMP ships its own grep/find — XPI's ast-grep structural search is Pi-only."
+  echo "Pi Pentest installed on OMP. Use /xp for the bounded swarm pipeline, or /xp lite for single-agent mode."
+  echo "OMP ships its own grep/find — Pi Pentest's ast-grep structural search is Pi-only."
   exit 0
 fi
 
@@ -131,4 +131,4 @@ echo
 echo "Optional environment variables:"
 echo '  export PREVIEW_IS_API_KEY="rk_yourkeyhere"  # https://preview.is'
 echo
-echo "XPI installed. Use /xp for the bounded swarm pipeline, or /xp lite for single-agent mode."
+echo "Pi Pentest installed. Use /xp for the bounded swarm pipeline, or /xp lite for single-agent mode."

@@ -5,7 +5,7 @@ Task list for step-by-step agent work: `blockedBy` links (a DAG), persistent wid
 ## Install
 
 ```bash
-pi install npm:@xaccefy/pi-xtodo
+pi install npm:@laansdole/pi-xtodo
 ```
 
 ## Tool: `todo`

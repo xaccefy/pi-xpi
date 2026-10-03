@@ -39,7 +39,7 @@ const rootDir = process.cwd();
 const rootPath = join(rootDir, "package.json");
 const packagesDir = join(rootDir, "packages");
 if (!existsSync(rootPath) || !existsSync(packagesDir)) {
-  throw new Error("Run this script from the XPI repository root");
+  throw new Error("Run this script from the Pi Pentest repository root");
 }
 
 const workspacePaths = readdirSync(packagesDir, { withFileTypes: true })

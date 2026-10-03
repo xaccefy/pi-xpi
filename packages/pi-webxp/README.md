@@ -5,10 +5,10 @@ Web search, page fetch, library docs, repo Q&A, exploit technique search, and ra
 ## Install
 
 ```bash
-pi install npm:@xaccefy/pi-webxp
+pi install npm:@laansdole/pi-webxp
 ```
 
-Or via the XPI umbrella package: `pi install npm:@xaccefy/pi-xpi`
+Or via the Pi Pentest umbrella package: `pi install npm:@laansdole/pi-pentest`
 
 ## Tools
 
