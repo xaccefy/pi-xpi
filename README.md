@@ -31,12 +31,23 @@ Works on **Pi Agent** and its fork **OMP** (`@oh-my-pi/pi-coding-agent`). One ma
 ./install.sh --omp      # force OMP (copies agents/*.md to ~/.omp/agent/agents)
 ```
 
-Or install the npm package per host:
+Or install straight from GitHub — no npm registry needed. The extensions ship
+pre-bundled (self-contained), so every channel below works without publishing:
 
 ```bash
-pi install npm:@laansdole/pi-pentest     # Pi
-omp install npm:@laansdole/pi-pentest    # OMP
+# GitHub source (tracks main), on OMP
+omp install github:LaansDole/pi-pentest
+
+# Pinned release tarball (OMP or any npm client)
+omp install https://github.com/LaansDole/pi-pentest/releases/download/v0.9.4/laansdole-pi-pentest-0.9.4.tgz
+
+# OMP marketplace
+omp plugin marketplace add LaansDole/pi-pentest
+omp plugin install pi-pentest@laansdole
 ```
+
+For Pi Agent, or for a hacking/dev checkout on either host, clone the repo and run
+`./install.sh` as shown above. Not yet published to npm — use the GitHub channels.
 
 Set `PREVIEW_IS_API_KEY` for `exploit_search` (see [docs/guide.md](docs/guide.md)).
 
