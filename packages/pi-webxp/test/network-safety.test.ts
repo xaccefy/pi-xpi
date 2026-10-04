@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
-import { isPublicIpAddress as sharedIsPublicIpAddress } from "@laansdole/pi-shared";
+import { isPublicIpAddress as sharedIsPublicIpAddress } from "../../pi-shared/src/index.ts";
 import { isPublicIpAddress, pinPublicHostForPlainHttp } from "../src/network-safety.ts";
 
 describe("network-safety: isPublicIpAddress", () => {

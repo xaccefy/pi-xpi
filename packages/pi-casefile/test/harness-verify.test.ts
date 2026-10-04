@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
-import { isPublicIpAddress as sharedIsPublicIpAddress } from "@laansdole/pi-shared";
+import { isPublicIpAddress as sharedIsPublicIpAddress } from "../../pi-shared/src/index.ts";
 import { POC_CANARY_PLACEHOLDER, type PoCEvidence, parsePoCEvidence } from "../src/evidence.ts";
 import {
   controlTargetAuthorizationError,
