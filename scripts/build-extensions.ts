@@ -14,6 +14,7 @@
  * ledger-worker.ts. Results are identical; only the event-loop offload is lost.
  */
 import { rm } from "node:fs/promises";
+import { homedir } from "node:os";
 
 const entries: Record<string, string> = {
   "pi-casefile": "packages/pi-casefile/src/index.ts",
@@ -37,6 +38,13 @@ for (const [name, entry] of Object.entries(entries)) {
     for (const log of result.logs) console.error(log);
     process.exit(1);
   }
-  const out = result.outputs[0];
-  console.log(`${name} -> dist/${name}.js (${(out.size / 1024).toFixed(0)} KB)`);
+  // bun inlines absolute __filename paths (e.g. undici's CJS shim). Strip the
+  // machine-specific prefixes so the committed bundle is portable and byte-stable
+  // across machines (CI drift check + no leaked local paths).
+  const outPath = `dist/${name}.js`;
+  const normalized = (await Bun.file(outPath).text())
+    .replaceAll(`${process.cwd()}/`, "")
+    .replaceAll(homedir(), "~");
+  await Bun.write(outPath, normalized);
+  console.log(`${name} -> ${outPath} (${(normalized.length / 1024).toFixed(0)} KB)`);
 }
