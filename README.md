@@ -4,8 +4,8 @@
 
 **Security tooling for the Pi agent** — casefile tracking, web search, exploit-technique intelligence, code search, and todos.
 
-[![npm version](https://img.shields.io/npm/v/@laansdole/pi-pentest?style=flat-square&label=npm&color=cb3837)](https://www.npmjs.com/package/@laansdole/pi-pentest)
-[![npm downloads](https://img.shields.io/npm/dm/@laansdole/pi-pentest?style=flat-square&label=downloads&color=4c9aff)](https://www.npmjs.com/package/@laansdole/pi-pentest)
+[![release](https://img.shields.io/github/v/release/LaansDole/pi-pentest?style=flat-square&label=release&color=2ea44f)](https://github.com/LaansDole/pi-pentest/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/LaansDole/pi-pentest/total?style=flat-square&label=downloads&color=4c9aff)](https://github.com/LaansDole/pi-pentest/releases)
 [![License: MIT](https://img.shields.io/github/license/LaansDole/pi-pentest?style=flat-square&color=blueviolet)](LICENSE)
 
 </div>
