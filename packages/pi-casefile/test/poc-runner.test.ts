@@ -4,8 +4,9 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync
 import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { runPoc } from "../src/poc-runner.ts";
+import { type PocRun, runPoc } from "../src/poc-runner.ts";
 
 let tempDir: string;
 
@@ -55,39 +56,32 @@ describe("poc-runner", () => {
   });
 
   it("local mode WITHOUT the operator opt-in never runs on the host", () => {
-    // Host execution is never agent-selectable. Without the operator's env
-    // opt-in, local:true must NOT spawn on the host: with Docker available it
-    // degrades to a host-network SANDBOX; without Docker it fails closed with
-    // the opt-in error.
-    const previousAllow = process.env.PI_POC_ALLOW_LOCAL;
-    const previousForce = process.env.PI_POC_FORCE_LOCAL;
-    delete process.env.PI_POC_ALLOW_LOCAL;
-    delete process.env.PI_POC_FORCE_LOCAL;
+    // Host execution is never agent-selectable. Run runPoc in a child whose env has
+    // no docker and no PI_POC_ALLOW_LOCAL/FORCE_LOCAL: the sandbox attempt then fails
+    // identically everywhere (no daemon, no network image pull) and the run must fail
+    // closed. A child is needed because Bun's spawnSync ignores in-process env
+    // changes, so editing PATH here would never reach runPoc's docker calls.
     const shPoc = join(tempDir, "poc.sh");
     writeFileSync(shPoc, "#!/bin/sh\necho 'must not run on host'", "utf8");
+    symlinkSync("/bin/sh", join(tempDir, "sh")); // interpreter only: PATH has no docker
+    const runner = fileURLToPath(new URL("../src/poc-runner.ts", import.meta.url));
 
-    let result: ReturnType<typeof runPoc>;
-    try {
-      result = runPoc(shPoc, { local: true });
-    } finally {
-      if (previousAllow === undefined) delete process.env.PI_POC_ALLOW_LOCAL;
-      else process.env.PI_POC_ALLOW_LOCAL = previousAllow;
-      if (previousForce === undefined) delete process.env.PI_POC_FORCE_LOCAL;
-      else process.env.PI_POC_FORCE_LOCAL = previousForce;
-    }
+    const child = spawnSync(
+      process.execPath,
+      [
+        "-e",
+        `import { runPoc } from ${JSON.stringify(runner)};
+        console.log(JSON.stringify(runPoc(${JSON.stringify(shPoc)}, { local: true })));`,
+      ],
+      { encoding: "utf8", env: { PATH: tempDir, PI_POC_ROOT: tempDir } },
+    );
+    if (child.status !== 0) throw new Error(`runPoc child failed: ${child.stderr}`);
+    const result: PocRun = JSON.parse(child.stdout);
 
-    if (result.sandbox && !result.infraError) {
-      // Docker path: the script ran inside the sandbox (isolation kept), never
-      // on the host. The opt-in error must not appear.
-      expect(result.completed).toBe(true);
-      expect(result.output).not.toContain("PI_POC_ALLOW_LOCAL");
-    } else {
-      // Docker-less or Docker-unavailable path: fail closed — nothing ran on the host.
-      expect(result.exitCode).not.toBe(0);
-      expect(result.completed).toBe(false);
-      expect(result.output).toContain("PI_POC_ALLOW_LOCAL");
-      expect(result.output).not.toContain("must not run on host");
-    }
+    expect(result.exitCode).not.toBe(0);
+    expect(result.completed).toBe(false);
+    expect(result.output).toContain("PI_POC_ALLOW_LOCAL");
+    expect(result.output).not.toContain("must not run on host");
   });
 
   it("passes the harness env contract (PI_POC_MODE / PI_POC_TARGET) to local runs", () => {
