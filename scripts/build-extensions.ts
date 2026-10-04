@@ -44,7 +44,14 @@ for (const [name, entry] of Object.entries(entries)) {
   const outPath = `dist/${name}.js`;
   const normalized = (await Bun.file(outPath).text())
     .replaceAll(`${process.cwd()}/`, "")
-    .replaceAll(homedir(), "~");
+    .replaceAll(homedir(), "~")
+    // undici 8 reads worker_threads.markAsUncloneable with no fallback (Node >= 22 only);
+    // Bun 1.3.x lacks it, so every undici class constructor throws at import. Restore the
+    // `|| noop` fallback undici <= 7 had, scoped to this bundle (no global patching).
+    .replaceAll(
+      'var { markAsUncloneable } = __require("node:worker_threads");',
+      'var markAsUncloneable = __require("node:worker_threads").markAsUncloneable ?? (() => {});',
+    );
   await Bun.write(outPath, normalized);
   console.log(`${name} -> ${outPath} (${(normalized.length / 1024).toFixed(0)} KB)`);
 }

@@ -3823,7 +3823,7 @@ var require_data_url = __commonJS((exports, module3) => {
 var require_webidl = __commonJS((exports, module3) => {
   var assert = __require("node:assert");
   var { types: types2, inspect } = __require("node:util");
-  var { markAsUncloneable } = __require("node:worker_threads");
+  var markAsUncloneable = __require("node:worker_threads").markAsUncloneable ?? (() => {});
   var UNDEFINED = 1;
   var BOOLEAN = 2;
   var STRING = 3;
