@@ -65,12 +65,14 @@ Full tool reference, configuration, and pipeline docs: **[docs/guide.md](docs/gu
 
 ## Packages
 
-| Package | npm |
-|---------|-----|
-| Umbrella | [`@laansdole/pi-pentest`](https://www.npmjs.com/package/@laansdole/pi-pentest) |
-| Case ledger | [`@laansdole/pi-casefile`](https://www.npmjs.com/package/@laansdole/pi-casefile) |
-| Web lookup + exploit search | [`@laansdole/pi-webxp`](https://www.npmjs.com/package/@laansdole/pi-webxp) |
-| Todos | [`@laansdole/pi-xtodo`](https://www.npmjs.com/package/@laansdole/pi-xtodo) |
+Workspace packages in this repo — not yet published to npm; install via the GitHub channels above.
+
+| Package | Workspace |
+|---------|-----------|
+| Umbrella | `@laansdole/pi-pentest` (repo root) |
+| Case ledger | [`@laansdole/pi-casefile`](packages/pi-casefile) |
+| Web lookup + exploit search | [`@laansdole/pi-webxp`](packages/pi-webxp) |
+| Todos | [`@laansdole/pi-xtodo`](packages/pi-xtodo) |
 
 ## Develop
 
