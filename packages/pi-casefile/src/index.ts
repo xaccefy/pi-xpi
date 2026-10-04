@@ -1878,8 +1878,15 @@ ${formatCaseDetail(record)}`,
       // first enable) stays true and the workflow never comes back until the
       // process restarts.
       if (next !== "off") workflowInjected = false;
+      // Bare SWARM/LITE/OFF means nothing to a new user; gloss each mode in
+      // plain words. Keep the uppercase token for quick scanning (and tests).
+      const blurb: Record<XpMode, string> = {
+        swarm: "SWARM — multi-agent attack pipeline (auditor, tracer, skeptic, chain)",
+        lite: "LITE — single-agent attacker workflow, no subagents",
+        off: "OFF — normal dev assistant, attack workflow disabled",
+      };
       ctx.ui.notify(
-        `Casefile XP mode: ${next.toUpperCase()} (takes effect on the next prompt)`,
+        `Pentest mode: ${blurb[next]} (active on the next prompt)`,
         next === "off" ? "warning" : "info",
       );
     },

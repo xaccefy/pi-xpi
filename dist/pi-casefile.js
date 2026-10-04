@@ -34327,7 +34327,12 @@ ${formatCase(record3)}`
       writeXpMode(next);
       if (next !== "off")
         workflowInjected = false;
-      ctx.ui.notify(`Casefile XP mode: ${next.toUpperCase()} (takes effect on the next prompt)`, next === "off" ? "warning" : "info");
+      const blurb = {
+        swarm: "SWARM — multi-agent attack pipeline (auditor, tracer, skeptic, chain)",
+        lite: "LITE — single-agent attacker workflow, no subagents",
+        off: "OFF — normal dev assistant, attack workflow disabled"
+      };
+      ctx.ui.notify(`Pentest mode: ${blurb[next]} (active on the next prompt)`, next === "off" ? "warning" : "info");
     }
   });
   registerCaseTool({
