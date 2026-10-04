@@ -39,7 +39,7 @@ pre-bundled (self-contained), so every channel below works without publishing:
 omp install github:LaansDole/pi-pentest
 
 # Pinned release tarball (OMP or any npm client)
-omp install https://github.com/LaansDole/pi-pentest/releases/download/v0.9.4/laansdole-pi-pentest-0.9.4.tgz
+omp install https://github.com/LaansDole/pi-pentest/releases/download/v0.9.5/laansdole-pi-pentest-0.9.5.tgz
 
 # OMP marketplace
 omp plugin marketplace add LaansDole/pi-pentest
@@ -53,13 +53,16 @@ Set `PREVIEW_IS_API_KEY` for `exploit_search` (see [docs/guide.md](docs/guide.md
 
 ## Quick start
 
-```
-/pentest        # toggle bounded swarm XP mode on/off
-/pentest lite   # explicit single-agent security workflow
-/pentest swarm  # bounded multi-agent pipeline
-```
+`/pentest` flips the agent into **offensive (XP) mode** — a disciplined attacker workflow backed by the casefile gates. Run it again to flip back.
 
-Use `/pentest` for the default bounded swarm workflow, or `/pentest lite` for CTFs, focused reviews, and one-target work where dispatch is unnecessary. On Pi, swarm dispatches only `auditor`, `tracer`, `skeptic`, and `chain` via pi-subagents; on OMP it uses the native `task` tool with the same four agent names. Validation, patching, reporting, and `ConfirmFinding` stay with the main agent.
+| Command | Does | Reach for it when |
+|---------|------|-------------------|
+| `/pentest` | toggle swarm/off | quick on/off |
+| `/pentest swarm` | bounded multi-agent pipeline | broad audits, several targets |
+| `/pentest lite` | single agent, no dispatch | CTFs, focused reviews, one target |
+| `/pentest off` | exit to normal dev | done hacking |
+
+Swarm dispatches four specialists — `auditor`, `tracer`, `skeptic`, `chain` — through pi-subagents on Pi or the native `task` tool on OMP. Validation, patching, reporting, and `ConfirmFinding` always stay with the main agent.
 
 Full tool reference, configuration, and pipeline docs: **[docs/guide.md](docs/guide.md)**.
 

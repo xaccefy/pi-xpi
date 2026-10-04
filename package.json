@@ -1,6 +1,6 @@
 {
   "name": "@laansdole/pi-pentest",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Pi Pentest — offensive security tools for Pi Agent. Casefile tracking, web search, library docs, exploit technique search, and todo tracking.",
   "keywords": [
     "pi-package",

@@ -1,6 +1,6 @@
 {
   "name": "@laansdole/pi-shared",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Shared utilities for Pi Pentest packages — bounded TTL/LRU cache with singleflight, abortable sleep",
   "keywords": [
     "pi-package",
