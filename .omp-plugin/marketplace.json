@@ -1,0 +1,34 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "laansdole",
+  "owner": {
+    "name": "LaansDole"
+  },
+  "metadata": {
+    "description": "LaansDole's offensive-security tooling for OMP and Pi Agent.",
+    "version": "0.9.4"
+  },
+  "plugins": [
+    {
+      "name": "pi-pentest",
+      "description": "Pi Pentest — casefile tracking, web/exploit lookup, two-phase PoC gate, and todos for Pi Agent and OMP.",
+      "source": {
+        "source": "github",
+        "repo": "LaansDole/pi-pentest",
+        "ref": "main"
+      },
+      "category": "security",
+      "homepage": "https://github.com/LaansDole/pi-pentest",
+      "repository": "https://github.com/LaansDole/pi-pentest",
+      "license": "MIT",
+      "version": "0.9.4",
+      "keywords": [
+        "security",
+        "pentest",
+        "bug-bounty",
+        "ctf",
+        "exploit"
+      ]
+    }
+  ]
+}
