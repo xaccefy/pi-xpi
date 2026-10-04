@@ -6,8 +6,8 @@
  * Step 2: fetch docs via /{id}?type=txt&tokens=...&topic=...
  */
 
-import { TtlLruCache } from "@laansdole/pi-shared";
 import { Type } from "typebox";
+import { TtlLruCache } from "../../pi-shared/src/index.ts";
 
 const CONTEXT7_API = "https://context7.com/api";
 const STEP_TIMEOUT_MS = 20_000;

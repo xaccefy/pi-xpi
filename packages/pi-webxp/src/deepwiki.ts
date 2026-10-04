@@ -5,8 +5,8 @@
  * No API key required.
  */
 
-import { TtlLruCache } from "@laansdole/pi-shared";
 import { Type } from "typebox";
+import { TtlLruCache } from "../../pi-shared/src/index.ts";
 
 const DEEPWIKI_MCP_URL = "https://mcp.deepwiki.com/mcp";
 const DEEPWIKI_TOOL = "ask_question";

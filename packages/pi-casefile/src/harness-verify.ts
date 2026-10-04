@@ -22,13 +22,13 @@ import { createHash, randomBytes } from "node:crypto";
 import { lookup as dnsLookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { Worker } from "node:worker_threads";
-import { isPublicIpAddress } from "@laansdole/pi-shared";
 import { Agent, fetch as undiciFetch } from "undici";
+import { isPublicIpAddress } from "../../pi-shared/src/index.ts";
 import { POC_CANARY_PLACEHOLDER, type PoCEvidence, type VerifyExpect } from "./evidence.ts";
 
 // Public re-export makes the single-source classifier identity testable across
 // the web tool and confirmation replay paths.
-export { isPublicIpAddress } from "@laansdole/pi-shared";
+export { isPublicIpAddress } from "../../pi-shared/src/index.ts";
 
 export type HarnessVerifyResult = {
   /** true = the harness sent both target and control requests and judged them. */

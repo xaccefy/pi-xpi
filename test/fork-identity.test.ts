@@ -32,7 +32,6 @@ describe("fork identity", () => {
     assert.equal(pkg.name, "@laansdole/pi-pentest");
     assert.equal(readJson("plugin.json").name, "pi-pentest");
     assertIdentity(pkg);
-    assert.equal(pkg.dependencies["@laansdole/pi-shared"], pkg.version);
   });
 
   it("owns each workspace manifest and its links", () => {
@@ -41,9 +40,6 @@ describe("fork identity", () => {
       const pkg = readJson(`${directory}/package.json`);
       assert.equal(pkg.name, `@laansdole/pi-${suffix}`);
       assertIdentity(pkg, directory);
-      if (["casefile", "webxp"].includes(suffix)) {
-        assert.equal(pkg.dependencies["@laansdole/pi-shared"], pkg.version);
-      }
     }
   });
 

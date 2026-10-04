@@ -10,8 +10,8 @@ import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Text } from "@earendil-works/pi-tui";
-import { abortableSleep } from "@laansdole/pi-shared";
 import { Type } from "typebox";
+import { abortableSleep } from "../../pi-shared/src/index.ts";
 import { assertPublicDns, isPublicHttpHost } from "./network-safety.ts";
 
 /** Retriable HTTP statuses for daemon calls (408/429/5xx). */

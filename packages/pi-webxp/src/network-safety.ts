@@ -1,10 +1,10 @@
 import { lookup as dnsLookup, type LookupAddress } from "node:dns";
 import { lookup as dnsLookupAsync } from "node:dns/promises";
 import { isIP } from "node:net";
-import { isPublicIpAddress } from "@laansdole/pi-shared";
 import { Agent } from "undici";
+import { isPublicIpAddress } from "../../pi-shared/src/index.ts";
 
-export { isPublicIpAddress } from "@laansdole/pi-shared";
+export { isPublicIpAddress } from "../../pi-shared/src/index.ts";
 
 export function normalizeHostname(hostname: string): string {
   let host = hostname.toLowerCase();

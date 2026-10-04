@@ -5,7 +5,6 @@
     "": {
       "name": "@laansdole/pi-pentest",
       "dependencies": {
-        "@laansdole/pi-shared": "0.9.4",
         "open-websearch": "^2.1.11",
         "tough-cookie": "^6.0.2",
         "undici": "^8.9.0",
@@ -35,7 +34,6 @@
       "name": "@laansdole/pi-casefile",
       "version": "0.9.4",
       "dependencies": {
-        "@laansdole/pi-shared": "0.9.4",
         "undici": "^8.9.0",
       },
       "devDependencies": {
@@ -61,7 +59,6 @@
       "name": "@laansdole/pi-webxp",
       "version": "0.9.4",
       "dependencies": {
-        "@laansdole/pi-shared": "0.9.4",
         "open-websearch": "^2.1.11",
         "tough-cookie": "^6.0.2",
         "undici": "^8.9.0",

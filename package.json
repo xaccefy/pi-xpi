@@ -36,6 +36,7 @@
     "skills/",
     "schemas/",
     "docs/",
+    "packages/pi-shared/src/",
     "packages/pi-casefile/src/",
     "packages/pi-casefile/skills/",
     "packages/pi-webxp/src/",
@@ -60,7 +61,6 @@
     }
   },
   "dependencies": {
-    "@laansdole/pi-shared": "0.9.4",
     "open-websearch": "^2.1.11",
     "tough-cookie": "^6.0.2",
     "undici": "^8.9.0"
