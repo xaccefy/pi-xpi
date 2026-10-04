@@ -5,8 +5,7 @@ node_modules/
 .npmrc
 .npmrc-publish
 
-# Build output
-dist/
+# Build output (dist/ is committed: marketplace installs run no build step)
 *.tsbuildinfo
 
 # Pi agent local data

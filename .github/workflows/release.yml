@@ -49,6 +49,10 @@ jobs:
           BUMP: ${{ inputs.bump }}
         run: bun run "version:${BUMP}"
 
+      - name: Build extension bundles
+        run: bun run build
+        timeout-minutes: 5
+
       - name: Validate release tree
         run: |
           set -euo pipefail
@@ -58,7 +62,7 @@ jobs:
           bunx @biomejs/biome ci . --diagnostic-level=error
           npm pack --workspaces --dry-run --json --ignore-scripts > /tmp/workspace-packs.json
           npm pack --dry-run --json --ignore-scripts > /tmp/umbrella-pack.json
-          unexpected="$(git diff --name-only | grep -Ev '^(package.json|plugin.json|bun.lock|packages/[^/]+/package.json)$' || true)"
+          unexpected="$(git diff --name-only | grep -Ev '^(package.json|plugin.json|bun.lock|dist/.*|packages/[^/]+/package.json)$' || true)"
           test -z "$unexpected" || { echo "Unexpected release changes:"; echo "$unexpected"; exit 1; }
           test -n "$(git diff --name-only)" || { echo "Version bump produced no changes"; exit 1; }
         timeout-minutes: 15
@@ -74,7 +78,7 @@ jobs:
             echo "Tag v${VERSION} already exists"
             exit 1
           fi
-          git add package.json plugin.json bun.lock packages/*/package.json
+          git add package.json plugin.json bun.lock dist packages/*/package.json
           git diff --cached --quiet && { echo "No version files changed"; exit 1; }
           git commit -m "chore: release v${VERSION}"
           git tag "v${VERSION}"

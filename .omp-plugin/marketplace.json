@@ -22,13 +22,7 @@
       "repository": "https://github.com/LaansDole/pi-pentest",
       "license": "MIT",
       "version": "0.9.4",
-      "keywords": [
-        "security",
-        "pentest",
-        "bug-bounty",
-        "ctf",
-        "exploit"
-      ]
+      "keywords": ["security", "pentest", "bug-bounty", "ctf", "exploit"]
     }
   ]
 }

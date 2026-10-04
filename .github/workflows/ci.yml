@@ -28,6 +28,13 @@ jobs:
         run: bun install --frozen-lockfile
         timeout-minutes: 5
 
+      - name: Build bundles and verify dist/ is committed current
+        run: |
+          set -euo pipefail
+          bun run build
+          git diff --exit-code dist/ || { echo "dist/ is stale — run 'bun run build' and commit"; exit 1; }
+        timeout-minutes: 5
+
       # Biome CI mode: non-interactive, fails on diagnostics at the chosen level.
       - name: Lint (Biome)
         run: bunx @biomejs/biome ci . --diagnostic-level=error

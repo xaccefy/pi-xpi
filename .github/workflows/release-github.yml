@@ -37,6 +37,10 @@ jobs:
           bun test --isolate
         timeout-minutes: 15
 
+      - name: Build extension bundles
+        run: bun run build
+        timeout-minutes: 5
+
       - name: Pack self-contained umbrella tarball
         id: pack
         run: |
