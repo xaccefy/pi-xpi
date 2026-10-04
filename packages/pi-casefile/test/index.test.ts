@@ -241,7 +241,7 @@ describe("casefile extension", () => {
       "ScratchpadResume",
       "ScratchpadWrite",
     ]);
-    expect([...pi.commands.keys()].sort()).toEqual(["casefile", "xp"]);
+    expect([...pi.commands.keys()].sort()).toEqual(["casefile", "pentest"]);
     expect(pi.events.has("session_start")).toBe(true);
     expect(pi.events.has("before_agent_start")).toBe(true);
     expect(pi.events.has("tool_result")).toBe(true);
@@ -1168,22 +1168,22 @@ describe("casefile extension", () => {
       casefileExtension(pi as any);
 
       const handler = pi.events.get("before_agent_start")?.[0];
-      const xpCmd = pi.commands.get("xp");
+      const xpCmd = pi.commands.get("pentest");
       const notify = () => undefined;
 
       // Default off: nothing injected.
       expect(await handler({ systemPrompt: "p" })).toBeUndefined();
 
-      // /xp swarm → workflow injected.
+      // /pentest swarm → workflow injected.
       await xpCmd.handler("swarm", { ui: { notify } });
       const on1 = await handler({ systemPrompt: "p" });
       expect(on1.systemPrompt).toContain("# Cyber Workflow");
 
-      // /xp off → nothing injected.
+      // /pentest off → nothing injected.
       await xpCmd.handler("off", { ui: { notify } });
       expect(await handler({ systemPrompt: "p" })).toBeUndefined();
 
-      // /xp swarm again → workflow must come back (regression: workflowInjected
+      // /pentest swarm again → workflow must come back (regression: workflowInjected
       // stayed true from the first enable, so re-enabling silently never
       // re-injected the workflow until process restart).
       await xpCmd.handler("swarm", { ui: { notify } });
@@ -1432,7 +1432,7 @@ describe("casefile extension", () => {
     }
   });
 
-  test("/xp command defaults to swarm and /xp lite keeps single-agent mode", async () => {
+  test("/pentest command defaults to swarm and /pentest lite keeps single-agent mode", async () => {
     const previous = process.env.PI_XP_MODE;
     delete process.env.PI_XP_MODE;
     try {
@@ -1450,26 +1450,26 @@ describe("casefile extension", () => {
       const handler = pi.events.get("before_agent_start")?.[0];
       expect(await handler()).toBeUndefined();
 
-      await pi.commands.get("xp").handler("", ctx);
+      await pi.commands.get("pentest").handler("", ctx);
       expect(notifications.some((n) => n.includes("SWARM"))).toBe(true);
       const event = { systemPrompt: "" };
       const defaultResult = await handler(event);
       expect(defaultResult.systemPrompt).toContain("# Cyber Workflow");
       expect(defaultResult.systemPrompt).not.toContain("# Cyber Workflow — LITE");
 
-      await pi.commands.get("xp").handler("off", ctx);
+      await pi.commands.get("pentest").handler("off", ctx);
       expect(await handler()).toBeUndefined();
 
-      await pi.commands.get("xp").handler("on", ctx);
+      await pi.commands.get("pentest").handler("on", ctx);
       expect(notifications.some((n) => n.includes("SWARM"))).toBe(true);
       const onResult = await handler(event);
       expect(onResult.systemPrompt).toContain("# Cyber Workflow");
       expect(onResult.systemPrompt).not.toContain("# Cyber Workflow — LITE");
 
-      await pi.commands.get("xp").handler("off", ctx);
+      await pi.commands.get("pentest").handler("off", ctx);
       expect(await handler()).toBeUndefined();
 
-      await pi.commands.get("xp").handler("lite", ctx);
+      await pi.commands.get("pentest").handler("lite", ctx);
       expect(notifications.some((n) => n.includes("LITE"))).toBe(true);
       const liteResult = await handler(event);
       expect(liteResult.systemPrompt).toContain("# Cyber Workflow — LITE (Single-Agent)");
@@ -1479,7 +1479,7 @@ describe("casefile extension", () => {
     }
   });
 
-  test("/xp lite sets lite mode and injects the lite workflow", async () => {
+  test("/pentest lite sets lite mode and injects the lite workflow", async () => {
     const previous = process.env.PI_XP_MODE;
     delete process.env.PI_XP_MODE;
     try {
@@ -1494,7 +1494,7 @@ describe("casefile extension", () => {
         },
       };
 
-      await pi.commands.get("xp").handler("lite", ctx);
+      await pi.commands.get("pentest").handler("lite", ctx);
       expect(notifications.some((n) => n.includes("LITE"))).toBe(true);
 
       const handler = pi.events.get("before_agent_start")?.[0];

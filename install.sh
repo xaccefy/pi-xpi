@@ -4,12 +4,12 @@
 #   ./install.sh            # install on whichever host is in PATH (pi preferred, else omp)
 #   ./install.sh --omp      # force the OMP host (needs `omp` in PATH)
 #   ./install.sh --pi       # force the Pi host (needs `pi` in PATH)
-#   ./install.sh --pi --no-subagents  # skip pi-subagents; use /xp lite on Pi
+#   ./install.sh --pi --no-subagents  # skip pi-subagents; use /pentest lite on Pi
 #
 # Pi:  pi install <dir> + pi-subagents + optional pi-ast-grep (structural search)
 # OMP: omp install <dir>  (extensions + skills via the Agent Plugins manifest);
 #      specialist agents are copied to ~/.omp/agent/agents so the `task` tool can
-#      spawn auditor/tracer/skeptic/chain by name for /xp or /xp swarm.
+#      spawn auditor/tracer/skeptic/chain by name for /pentest or /pentest swarm.
 set -euo pipefail
 
 if [[ -n "${PI_XPI_INSTALLING:-}" ]]; then exit 0; fi
@@ -106,7 +106,7 @@ if [[ "$HOST" == "omp" ]]; then
   echo "Optional environment variables:"
   echo "  export PREVIEW_IS_API_KEY=\"rk_yourkeyhere\"  # https://preview.is"
   echo
-  echo "Pi Pentest installed on OMP. Use /xp for the bounded swarm pipeline, or /xp lite for single-agent mode."
+  echo "Pi Pentest installed on OMP. Use /pentest for the bounded swarm pipeline, or /pentest lite for single-agent mode."
   echo "OMP ships its own grep/find — Pi Pentest's ast-grep structural search is Pi-only."
   exit 0
 fi
@@ -115,7 +115,7 @@ PI_BIN="$(command -v pi)"
 "$PI_BIN" install "$ROOT_DIR"
 
 if [[ -n "$INSTALL_SUBAGENTS" ]]; then
-  # /xp and /xp swarm dispatch specialist agents through pi-subagents.
+  # /pentest and /pentest swarm dispatch specialist agents through pi-subagents.
   "$PI_BIN" install "npm:pi-subagents"
 else
   echo "Skipping pi-subagents install (--no-subagents requested)"
@@ -131,4 +131,4 @@ echo
 echo "Optional environment variables:"
 echo '  export PREVIEW_IS_API_KEY="rk_yourkeyhere"  # https://preview.is'
 echo
-echo "Pi Pentest installed. Use /xp for the bounded swarm pipeline, or /xp lite for single-agent mode."
+echo "Pi Pentest installed. Use /pentest for the bounded swarm pipeline, or /pentest lite for single-agent mode."

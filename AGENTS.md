@@ -9,7 +9,7 @@ Pi Pentest (`@laansdole/pi-pentest`) is LaansDole's fork of the archived `xaccef
 - `packages/pi-shared/src/`: shared cache/IP-safety utilities; `packages/pi-xtodo/index.ts`: todo extension.
 - `test-utils.ts` provides `MockExtensionAPI` for extension registration tests. `agents/`, `skills/`, and `schemas/` are shipped agent prompts, skills, and pipeline stage schemas. See `docs/guide.md` for runtime tool/config behavior.
 - `plugin.json` and the root `package.json` declare integration/packaging entry points. Workspace package manifests list shipped files explicitly.
-- The published npm scope is `@laansdole`; do not restore upstream `@xaccefy` dependencies, metadata URLs, or install commands. The package directories and `/xp` command retain their original names for compatibility.
+- The published npm scope is `@laansdole`; do not restore upstream `@xaccefy` dependencies, metadata URLs, or install commands. The package directories retain their original names for compatibility; the XP-mode toggle command is `/pentest` (its `PI_XP_MODE` env var and `xp-mode` state file keep the original names).
 
 ## Environment and checks
 

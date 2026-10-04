@@ -1,13 +1,13 @@
 ---
 name: cyberwf
-description: Bounded swarm vulnerability discovery pipeline for broad bug-bounty or security-audit sweeps. Use when the user explicitly asks for the full pipeline, enables /xp or /xp swarm, or wants parallel specialist review. Prefer /xp lite or the casefile skill for CTFs, focused one-target work, and single suspected bugs.
+description: Bounded swarm vulnerability discovery pipeline for broad bug-bounty or security-audit sweeps. Use when the user explicitly asks for the full pipeline, enables /pentest or /pentest swarm, or wants parallel specialist review. Prefer /pentest lite or the casefile skill for CTFs, focused one-target work, and single suspected bugs.
 ---
 
 # Pipeline Orchestration Skill
 
 ## Your Role: Coordinator
 
-**You are the full-pipeline coordinator.** Use this workflow only for `/xp`, `/xp swarm`, or an explicitly broad multi-agent audit. For CTFs, focused reviews, and one-target work, use `/xp lite` and work inline.
+**You are the full-pipeline coordinator.** Use this workflow only for `/pentest`, `/pentest swarm`, or an explicitly broad multi-agent audit. For CTFs, focused reviews, and one-target work, use `/pentest lite` and work inline.
 
 When this workflow is active, only four roles run as subagents: **auditor**, **tracer**, **skeptic**, and **chain**. You, the main coordinator, keep RECON, VALIDATE/PoC writing, ConfirmFinding, patching, final reports, state decisions, and all orchestration.
 

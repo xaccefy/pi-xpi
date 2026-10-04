@@ -736,8 +736,8 @@ function buildAgentInjection(
 // Casefile historically injected the cyber workflow into every prompt.
 // For normal dev work that is just noise, so XP mode defaults OFF. Enable
 // swarm for the bounded multi-agent variant, or lite for the single-agent
-// attacker discipline. Toggle with /xp (off <-> swarm), or set explicitly with
-// /xp on|lite|swarm|off. "on" means the default enabled SWARM mode; use "lite"
+// attacker discipline. Toggle with /pentest (off <-> swarm), or set explicitly with
+// /pentest on|lite|swarm|off. "on" means the default enabled SWARM mode; use "lite"
 // for no subagent dispatch.
 // Override per-session with PI_XP_MODE.
 // Pure helpers exported for unit tests.
@@ -785,7 +785,7 @@ export function parseXpModeArg(args: string, current: XpMode): XpMode {
   if (arg === "on") return "swarm";
   if (arg === "off") return "off";
   if (arg === "lite") return "lite";
-  // Bare /xp is the low-ceremony path: toggle the default XP workflow on/off.
+  // Bare /pentest is the low-ceremony path: toggle the default XP workflow on/off.
   return current === "off" ? "swarm" : "off";
 }
 
@@ -1865,15 +1865,15 @@ ${formatCaseDetail(record)}`,
     },
   });
 
-  // ── Command: /xp (toggle offensive XP mode) ──
+  // ── Command: /pentest (toggle offensive XP mode) ──
 
-  pi.registerCommand("xp", {
+  pi.registerCommand("pentest", {
     description:
-      "Toggle casefile XP (offensive) mode. Bare /xp and /xp on select SWARM, the bounded multi-agent workflow. LITE keeps XP single-agent. OFF (default) keeps context quiet for normal dev work. Usage: /xp [on|lite|swarm|off]",
+      "Toggle casefile XP (offensive) mode. Bare /pentest and /pentest on select SWARM, the bounded multi-agent workflow. LITE keeps XP single-agent. OFF (default) keeps context quiet for normal dev work. Usage: /pentest [on|lite|swarm|off]",
     handler: async (args, ctx) => {
       const next = parseXpModeArg(args ?? "", readXpMode());
       writeXpMode(next);
-      // Re-enabling after a mid-session /xp off must re-inject the workflow
+      // Re-enabling after a mid-session /pentest off must re-inject the workflow
       // on the next prompt — otherwise workflowInjected (module-level, set on
       // first enable) stays true and the workflow never comes back until the
       // process restarts.

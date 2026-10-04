@@ -27,7 +27,7 @@ Works on **Pi Agent** and its fork **OMP** (`@oh-my-pi/pi-coding-agent`). One ma
 ```bash
 ./install.sh            # auto-detects pi or omp in PATH
 ./install.sh --pi       # force Pi  (installs pi-subagents + optional ast-grep structural search)
-./install.sh --pi --no-subagents  # minimal Pi install; use /xp lite because swarm dispatch is unavailable
+./install.sh --pi --no-subagents  # minimal Pi install; use /pentest lite because swarm dispatch is unavailable
 ./install.sh --omp      # force OMP (copies agents/*.md to ~/.omp/agent/agents)
 ```
 
@@ -54,12 +54,12 @@ Set `PREVIEW_IS_API_KEY` for `exploit_search` (see [docs/guide.md](docs/guide.md
 ## Quick start
 
 ```
-/xp        # toggle bounded swarm XP mode on/off
-/xp lite   # explicit single-agent security workflow
-/xp swarm  # bounded multi-agent pipeline
+/pentest        # toggle bounded swarm XP mode on/off
+/pentest lite   # explicit single-agent security workflow
+/pentest swarm  # bounded multi-agent pipeline
 ```
 
-Use `/xp` for the default bounded swarm workflow, or `/xp lite` for CTFs, focused reviews, and one-target work where dispatch is unnecessary. On Pi, swarm dispatches only `auditor`, `tracer`, `skeptic`, and `chain` via pi-subagents; on OMP it uses the native `task` tool with the same four agent names. Validation, patching, reporting, and `ConfirmFinding` stay with the main agent.
+Use `/pentest` for the default bounded swarm workflow, or `/pentest lite` for CTFs, focused reviews, and one-target work where dispatch is unnecessary. On Pi, swarm dispatches only `auditor`, `tracer`, `skeptic`, and `chain` via pi-subagents; on OMP it uses the native `task` tool with the same four agent names. Validation, patching, reporting, and `ConfirmFinding` stay with the main agent.
 
 Full tool reference, configuration, and pipeline docs: **[docs/guide.md](docs/guide.md)**.
 

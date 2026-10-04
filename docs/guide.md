@@ -8,8 +8,8 @@ Pi Pentest runs on **Pi Agent** (`@earendil-works/pi-coding-agent`) and its fork
 
 - **Extensions** — both hosts read the `pi` field in `package.json` (OMP also accepts an `omp` field; `plugin.json` is the Agent Plugins manifest OMP uses for skills).
 - **Skills** — `skills/cyberwf`, `skills/web-pentest`, `skills/casefile` load on both hosts (OMP via the Agent Plugins provider).
-- **Subagent dispatch** — `/xp lite` needs no dispatch dependency. `/xp` and `/xp swarm` use pi-subagents on Pi (`./install.sh --pi` installs it by default; `--no-subagents` skips it) or OMP's native `task` tool. The swarm workflow and the `cyberwf` skill describe both conventions; the extension injects the host-appropriate workflow automatically.
-- **Swarm agents** — `/xp` / `/xp swarm` delegates only to auditor, tracer, skeptic, and chain. Recon, validation/PoC writing, patching, reporting, and ConfirmFinding stay with the main agent.
+- **Subagent dispatch** — `/pentest lite` needs no dispatch dependency. `/pentest` and `/pentest swarm` use pi-subagents on Pi (`./install.sh --pi` installs it by default; `--no-subagents` skips it) or OMP's native `task` tool. The swarm workflow and the `cyberwf` skill describe both conventions; the extension injects the host-appropriate workflow automatically.
+- **Swarm agents** — `/pentest` / `/pentest swarm` delegates only to auditor, tracer, skeptic, and chain. Recon, validation/PoC writing, patching, reporting, and ConfirmFinding stay with the main agent.
 
 ## Configuration
 
@@ -46,21 +46,21 @@ export PREVIEW_IS_API_KEY="rk_yourkeyhere"
 | `ScratchpadInit` / `Resume` / `Checkpoint` | Crash-recoverable artifact store for pipeline runs |
 | `ScratchpadWrite` / `Read` / `PhaseDone` / `Clear` | Write, read, and resume pipeline artifacts |
 | `/casefile` | Case dashboard |
-| `/xp` | Toggle casefile **XP mode** (bare `/xp` toggles the bounded swarm pipeline; `lite` = single-agent workflow; **default OFF**) |
+| `/pentest` | Toggle casefile **XP mode** (bare `/pentest` toggles the bounded swarm pipeline; `lite` = single-agent workflow; **default OFF**) |
 | `todo` / `/todos` | Multi-step task lists |
 | `ast_grep` | Structural (AST) code search via [ast-grep](https://ast-grep.github.io) — `run` (pattern match) + `scan` (rule check) modes; enumerate sinks and walk call chains by code shape, not text. Installed by `install.sh` (needs the `ast-grep` binary on PATH). Text search stays on pi's built-in `grep`/`find`. |
 
 ## Quick start
 
 ```
-/xp                                         # toggle bounded swarm XP mode on/off
-/xp lite                                    # explicit single-agent security workflow
-/xp swarm                                   # bounded multi-agent pipeline for broad audits
+/pentest        # toggle bounded swarm XP mode on/off
+/pentest lite   # explicit single-agent security workflow
+/pentest swarm  # bounded multi-agent pipeline for broad audits
 ```
 
 CaseAdd requires `disproveIf` (falsification conditions) on every new case; a kill of a case that ever reached investigating/confirmed requires artifact-backed refutation evidence. Confirmation is two-phase: **PromoteFinding** runs the same PoC twice against the case target and once against a distinct control pre-approved in `PI_POC_CONTROL_TARGETS`; `control_path` defaults to `poc_path` and is sha256-checked if supplied. Every run must exit zero, complete with fully captured output, and write nonce-bound `evidence.json` with `body_contains` or `body_regex` (status-only is rejected). Those are integrity checks, not proof. The harness binds `verify.url`, pins DNS into each connection, locks redirects to the bound host, derives the control URL, sends the same request to both origins, and requires two conclusive responses with `target_only`. This is the default **`inter_host`** mode. For access-control and business-logic classes (IDOR/BOLA, auth bypass, privilege escalation, mass assignment, logic/price tampering) — where the discriminating variable is the attacker's identity or a request parameter, not the host, so a different host lacks the victim's object/state — promote with **`mode: "intra_target"`**: the evidence declares `verify.mode: "intra_target"` and a legitimate same-host `baseline` request, and the harness requires the attack response to satisfy the predicate while the baseline (same host, no attack) does not. No control target is used. Reflection-capable evidence may place exactly one `{{PI_POC_CANARY}}` in the request and declare `verify.canary`; after the PoC exits, the harness substitutes a fresh secret and requires target-only reflection without persisting the raw token. Private replay requires `PI_POC_ALLOW_PRIVATE_REPLAY=1`, and any networked PoC requires `PI_POC_ALLOW_NETWORK=1`. Blind/OOB proof fails closed without source separation. After the machine gate, the **main agent itself** reads the exact evidence/script, attempts disconfirmation, and calls **ConfirmFinding**; that main-only call captures and stores a fresh second target/control replay before committing. A worker's role is snapshotted at extension initialization, so unsetting `PI_SUBAGENT_CHILD` cannot upgrade the running extension; this is a process-role guard, not protection against a same-UID process or direct SQLite mutation. Promotion also requires an artifact-backed, workspace-contained `observation` evidence item.
 
-Pi injects skill descriptions (`web-pentest`, `cyberwf`) into every session; the agent reads the full skill file when the task matches. Use `/xp` for the default bounded multi-agent pipeline, or `/xp lite` for CTFs, focused reviews, and one-target work where dispatch is unnecessary.
+Pi injects skill descriptions (`web-pentest`, `cyberwf`) into every session; the agent reads the full skill file when the task matches. Use `/pentest` for the default bounded multi-agent pipeline, or `/pentest lite` for CTFs, focused reviews, and one-target work where dispatch is unnecessary.
 
 ## Skeptic + scratchpad — how findings stay honest
 

@@ -34320,8 +34320,8 @@ ${formatCase(record3)}`
       return new Text(theme.fg("success", "✓ Context ") + theme.fg("muted", details?.contextPath ?? "written"), 0, 0);
     }
   });
-  pi.registerCommand("xp", {
-    description: "Toggle casefile XP (offensive) mode. Bare /xp and /xp on select SWARM, the bounded multi-agent workflow. LITE keeps XP single-agent. OFF (default) keeps context quiet for normal dev work. Usage: /xp [on|lite|swarm|off]",
+  pi.registerCommand("pentest", {
+    description: "Toggle casefile XP (offensive) mode. Bare /pentest and /pentest on select SWARM, the bounded multi-agent workflow. LITE keeps XP single-agent. OFF (default) keeps context quiet for normal dev work. Usage: /pentest [on|lite|swarm|off]",
     handler: async (args, ctx) => {
       const next = parseXpModeArg(args ?? "", readXpMode());
       writeXpMode(next);

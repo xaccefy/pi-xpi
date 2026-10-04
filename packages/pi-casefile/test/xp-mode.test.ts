@@ -75,7 +75,7 @@ describe("readXpMode / writeXpMode", () => {
 });
 
 describe("parseXpModeArg", () => {
-  it("sets swarm/off explicitly and bare /xp toggles swarm", () => {
+  it("sets swarm/off explicitly and bare /pentest toggles swarm", () => {
     expect(parseXpModeArg("swarm", "off")).toBe("swarm");
     expect(parseXpModeArg("on", "off")).toBe("swarm");
     expect(parseXpModeArg("off", "swarm")).toBe("off");
@@ -84,7 +84,7 @@ describe("parseXpModeArg", () => {
     expect(parseXpModeArg("nope", "off")).toBe("swarm");
   });
 
-  it("accepts lite explicitly and bare /xp toggles any enabled mode off", () => {
+  it("accepts lite explicitly and bare /pentest toggles any enabled mode off", () => {
     expect(parseXpModeArg("lite", "off")).toBe("lite");
     expect(parseXpModeArg("LITE", "swarm")).toBe("lite");
     expect(parseXpModeArg("lite", "lite")).toBe("lite");

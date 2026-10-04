@@ -16,11 +16,11 @@ The attack-mode text stays **quiet by default** so your normal coding isn't buri
 
 | Control | Effect |
 |---------|--------|
-| `/xp` | Toggle SWARM/OFF |
-| `/xp on` | Default enabled mode: SWARM |
-| `/xp swarm` | Bounded multi-agent workflow: auditor/tracer/skeptic/chain only |
-| `/xp lite` | Focused workflow: single-agent, no subagent dispatch |
-| `/xp off` | Quiet mode explicitly |
+| `/pentest` | Toggle SWARM/OFF |
+| `/pentest on` | Default enabled mode: SWARM |
+| `/pentest swarm` | Bounded multi-agent workflow: auditor/tracer/skeptic/chain only |
+| `/pentest lite` | Focused workflow: single-agent, no subagent dispatch |
+| `/pentest off` | Quiet mode explicitly |
 | `PI_XP_MODE=on` | Force SWARM for this process (same as `swarm`) |
 | `PI_XP_MODE=swarm` | Force SWARM for this process (overrides file) |
 | `PI_XP_MODE=lite` | Force LITE (single-agent, no subagent dispatch) |
@@ -78,7 +78,7 @@ hypothesis → investigating → confirmed → reported
 | `CoverageReport` | Render the machine-checkable coverage matrix (which classes are tested where; plateau claims must match it) |
 | `CaseContext` | Context bundle for a confirmed/reported case (full record, logs, links, artifacts) + report path |
 
-Commands: `/casefile` (dashboard), `/xp` (XP mode).
+Commands: `/casefile` (dashboard), `/pentest` (XP mode).
 
 ## Development
 
