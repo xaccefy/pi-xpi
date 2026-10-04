@@ -3,13 +3,26 @@ name: GitHub Release
 # Build a self-contained plugin tarball and publish it as a GitHub Release.
 # Installable without npm:
 #   omp install https://github.com/LaansDole/pi-pentest/releases/download/<tag>/<tarball>
-# Triggers on a pushed vX.Y.Z tag, or manually (workflow_dispatch) against the
-# current ref. Independent of the npm Release workflow.
+# Triggers on a pushed vX.Y.Z tag, or manually (workflow_dispatch). A manual run
+# can bump first: the bump (packages + plugin.json + the OMP marketplace catalog)
+# is committed and tagged here, so a release can never ship a tag that disagrees
+# with the manifests. Independent of the npm Release workflow.
 on:
   push:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump before releasing (none = release the current version)"
+        required: true
+        default: "none"
+        type: choice
+        options:
+          - none
+          - patch
+          - minor
+          - major
 
 permissions:
   contents: write
@@ -20,6 +33,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
@@ -30,6 +45,22 @@ jobs:
         run: bun install --frozen-lockfile
         timeout-minutes: 5
 
+      - name: Verify the tag matches the manifest version
+        if: github.ref_type == 'tag'
+        run: |
+          set -euo pipefail
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$VERSION" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} disagrees with the manifests (${VERSION})"
+            exit 1
+          fi
+
+      - name: Version bump (${{ inputs.bump }})
+        if: github.event_name == 'workflow_dispatch' && inputs.bump != 'none'
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: bun run "version:${BUMP}"
+
       - name: Verify (typecheck; tests run in CI on every push to main)
         run: bun run typecheck
         timeout-minutes: 5
@@ -37,6 +68,27 @@ jobs:
       - name: Build extension bundles
         run: bun run build
         timeout-minutes: 5
+
+      # Pushing the tag with GITHUB_TOKEN does not re-trigger this workflow, so the
+      # release below is the only one created for it.
+      - name: Commit, tag, and push the bump
+        if: github.event_name == 'workflow_dispatch' && inputs.bump != 'none'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          VERSION="$(node -p "require('./package.json').version")"
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" >/dev/null 2>&1; then
+            echo "Tag v${VERSION} already exists"
+            exit 1
+          fi
+          git add package.json plugin.json bun.lock dist packages/*/package.json .omp-plugin/marketplace.json
+          git diff --cached --quiet && { echo "Version bump produced no changes"; exit 1; }
+          git commit -m "chore(release): v${VERSION}"
+          git tag "v${VERSION}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin "v${VERSION}"
 
       - name: Pack self-contained umbrella tarball
         id: pack
@@ -55,12 +107,14 @@ jobs:
           else
             echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.tag.outputs.tag }}
           TARBALL: ${{ steps.pack.outputs.tarball }}
+          SHA: ${{ steps.tag.outputs.sha }}
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
@@ -69,5 +123,5 @@ jobs:
             gh release create "$TAG" "$TARBALL" \
               --title "$TAG" \
               --generate-notes \
-              --target "$GITHUB_SHA"
+              --target "$SHA"
           fi

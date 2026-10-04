@@ -80,6 +80,27 @@ if (mismatched.length) {
   );
 }
 
+// The OMP marketplace catalog (.omp-plugin/marketplace.json) carries versions
+// nested under metadata.version and each plugins[].version, so it can't ride the
+// package.json loop. Validate here; the version strings are rewritten in place
+// below (not via JSON.stringify, which would expand the short keywords array that
+// biome keeps collapsed). Bump in lockstep or the marketplace advertises a stale
+// version (it did: catalog 0.9.4 while packages shipped 0.9.5).
+const catalogPath = join(rootDir, ".omp-plugin", "marketplace.json");
+let catalogText = existsSync(catalogPath) ? readFileSync(catalogPath, "utf8") : null;
+if (catalogText !== null) {
+  const catalog = JSON.parse(catalogText);
+  const holders = [catalog.metadata, ...(catalog.plugins ?? [])].filter(
+    (holder) => holder && typeof holder.version === "string",
+  );
+  const stale = holders.filter((holder) => holder.version !== current);
+  if (stale.length) {
+    throw new Error(
+      `${catalogPath} versions must match root ${current}: ${stale.map((holder) => holder.version).join(", ")}`,
+    );
+  }
+}
+
 const next = nextVersion(current);
 const internalNames = new Set(manifests.map(({ data }) => data.name));
 for (const { data } of manifests) {
@@ -93,18 +114,28 @@ for (const { data } of manifests) {
   }
 }
 
+const writes = manifests.map(({ path, data }) => ({ path, content: format(data) }));
+if (catalogText !== null) {
+  writes.push({
+    path: catalogPath,
+    content: catalogText.replaceAll(`"version": "${current}"`, `"version": "${next}"`),
+  });
+}
+
 const temporaryPaths = [];
 try {
-  for (const { path, data } of manifests) {
+  for (const { path, content } of writes) {
     const temporary = `${path}.${process.pid}.tmp`;
-    writeFileSync(temporary, format(data), "utf8");
+    writeFileSync(temporary, content, "utf8");
     temporaryPaths.push(temporary);
   }
-  for (let i = 0; i < manifests.length; i++) {
-    renameSync(temporaryPaths[i], manifests[i].path);
+  for (let i = 0; i < writes.length; i++) {
+    renameSync(temporaryPaths[i], writes[i].path);
   }
 } finally {
   for (const temporary of temporaryPaths) rmSync(temporary, { force: true });
 }
 
-console.log(`Bumped ${manifests.length} packages: ${current} -> ${next}`);
+console.log(
+  `Bumped ${manifests.length} packages${catalogText !== null ? " + marketplace catalog" : ""}: ${current} -> ${next}`,
+);
