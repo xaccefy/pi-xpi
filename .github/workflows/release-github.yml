@@ -30,12 +30,9 @@ jobs:
         run: bun install --frozen-lockfile
         timeout-minutes: 5
 
-      - name: Verify
-        run: |
-          set -euo pipefail
-          bun run typecheck
-          bun test --isolate
-        timeout-minutes: 15
+      - name: Verify (typecheck; tests run in CI on every push to main)
+        run: bun run typecheck
+        timeout-minutes: 5
 
       - name: Build extension bundles
         run: bun run build
