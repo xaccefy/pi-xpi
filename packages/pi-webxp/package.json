@@ -1,6 +1,6 @@
 {
   "name": "@laansdole/pi-webxp",
-  "version": "0.9.5",
+  "version": "0.9.7",
   "description": "Web search, page fetch, library docs, repo Q&A, and exploit technique search for Pi Agent",
   "keywords": [
     "pi-package",

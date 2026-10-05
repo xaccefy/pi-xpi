@@ -30,7 +30,7 @@
     },
     "packages/pi-casefile": {
       "name": "@laansdole/pi-casefile",
-      "version": "0.9.5",
+      "version": "0.9.7",
       "dependencies": {
         "undici": "^8.9.0",
       },
@@ -47,7 +47,7 @@
     },
     "packages/pi-shared": {
       "name": "@laansdole/pi-shared",
-      "version": "0.9.5",
+      "version": "0.9.7",
       "devDependencies": {
         "@types/bun": "^1.3.14",
         "typescript": "^6.0.3",
@@ -55,7 +55,7 @@
     },
     "packages/pi-webxp": {
       "name": "@laansdole/pi-webxp",
-      "version": "0.9.5",
+      "version": "0.9.7",
       "dependencies": {
         "open-websearch": "^2.1.11",
         "tough-cookie": "^6.0.2",
@@ -74,7 +74,7 @@
     },
     "packages/pi-xtodo": {
       "name": "@laansdole/pi-xtodo",
-      "version": "0.9.5",
+      "version": "0.9.7",
       "devDependencies": {
         "@types/bun": "^1.3.14",
         "typescript": "^6.0.3",

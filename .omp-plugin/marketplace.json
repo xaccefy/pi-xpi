@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "LaansDole's offensive-security tooling for OMP and Pi Agent.",
-    "version": "0.9.5"
+    "version": "0.9.7"
   },
   "plugins": [
     {
@@ -21,7 +21,7 @@
       "homepage": "https://github.com/LaansDole/pi-pentest",
       "repository": "https://github.com/LaansDole/pi-pentest",
       "license": "MIT",
-      "version": "0.9.5",
+      "version": "0.9.7",
       "keywords": ["security", "pentest", "bug-bounty", "ctf", "exploit"]
     }
   ]

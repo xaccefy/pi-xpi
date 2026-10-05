@@ -11,6 +11,8 @@ workflow lifts the matching section into the release notes.
 
 ## [Unreleased]
 
+## [0.9.7] - 2026-10-05
+
 ### Added
 
 - README `## Skills` table listing the `web-pentest`, `casefile`, and `cyberwf` skills with when to use each.
@@ -40,6 +42,7 @@ workflow lifts the matching section into the release notes.
 
 - Rebranded the fork to `@laansdole/pi-pentest`.
 
-[Unreleased]: https://github.com/LaansDole/pi-pentest/compare/v0.9.5...HEAD
+[Unreleased]: https://github.com/LaansDole/pi-pentest/compare/v0.9.7...HEAD
+[0.9.7]: https://github.com/LaansDole/pi-pentest/compare/v0.9.5...v0.9.7
 [0.9.5]: https://github.com/LaansDole/pi-pentest/compare/v0.9.4...v0.9.5
 [0.9.4]: https://github.com/LaansDole/pi-pentest/releases/tag/v0.9.4
