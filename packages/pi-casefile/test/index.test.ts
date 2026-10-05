@@ -1508,6 +1508,30 @@ describe("casefile extension", () => {
     }
   });
 
+  test("/pentest -h lists the security-review skills without changing mode", async () => {
+    const pi = createFakePi();
+    casefileExtension(pi);
+    const notifications: string[] = [];
+    const ctx = {
+      hasUI: false,
+      ui: {
+        notify: (message: string) => notifications.push(message),
+        setStatus: () => {},
+      },
+    };
+
+    for (const flag of ["-h", "--help", "help"]) {
+      notifications.length = 0;
+      await pi.commands.get("pentest").handler(flag, ctx);
+      const help = notifications.at(-1) ?? "";
+      expect(help).toContain("web-pentest");
+      expect(help).toContain("casefile");
+      expect(help).toContain("cyberwf");
+      // the mode-toggle path always ends with this tail; help must not toggle
+      expect(help).not.toContain("active on the next prompt");
+    }
+  });
+
   test("supports the non-ui dashboard command and status updates", async () => {
     const pi = createFakePi();
     casefileExtension(pi as any);

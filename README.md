@@ -61,10 +61,21 @@ Set `PREVIEW_IS_API_KEY` for `exploit_search` (see [docs/guide.md](docs/guide.md
 | `/pentest swarm` | bounded multi-agent pipeline | broad audits, several targets |
 | `/pentest lite` | single agent, no dispatch | CTFs, focused reviews, one target |
 | `/pentest off` | exit to normal dev | done hacking |
+| `/pentest -h` | list skills + modes (no toggle) | unsure which skill fits |
 
 Swarm dispatches four specialists — `auditor`, `tracer`, `skeptic`, `chain` — through pi-subagents on Pi or the native `task` tool on OMP. Validation, patching, reporting, and `ConfirmFinding` always stay with the main agent.
 
 Full tool reference, configuration, and pipeline docs: **[docs/guide.md](docs/guide.md)**.
+
+## Skills
+
+Three security-review skills ship with the plugin; the agent auto-loads the one that fits the task. Run `/pentest -h` for this list in-session.
+
+| Skill | What it covers | Use it when |
+|-------|----------------|-------------|
+| `web-pentest` | Live web-target methodology: recon, auth, per-class attacks, confirmation, evasion, reporting (per-class files under `classes/`) | Probing a sanctioned live web app for vulnerabilities |
+| `casefile` | Durable investigation ledger: cases, evidence, honest-PoC gates, exploit chains, reports | Tracking findings and leads across turns — bug bounty, CTF, audit |
+| `cyberwf` | Bounded swarm discovery pipeline coordinating the `auditor` / `tracer` / `skeptic` / `chain` subagents | `/pentest swarm` or a broad parallel audit; prefer `casefile` or `/pentest lite` for one target |
 
 ## Packages
 

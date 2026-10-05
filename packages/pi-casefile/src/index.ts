@@ -789,6 +789,25 @@ export function parseXpModeArg(args: string, current: XpMode): XpMode {
   return current === "off" ? "swarm" : "off";
 }
 
+const PENTEST_HELP = [
+  "/pentest — offensive security mode + skills",
+  "",
+  "Modes (persist until changed):",
+  "  /pentest          toggle the attack workflow on/off",
+  "  /pentest swarm    bounded multi-agent pipeline (auditor, tracer, skeptic, chain) — broad audits, many targets",
+  "  /pentest lite     single-agent attacker workflow, no subagents — CTFs, focused one-target reviews",
+  "  /pentest off      back to the normal dev assistant",
+  "  /pentest -h       show this help (no mode change)",
+  "",
+  "Security-review skills (the agent loads these on demand):",
+  "  web-pentest  Live web-target methodology: recon, auth, per-class attacks, confirmation, reporting.",
+  "               When: probing a sanctioned live web app for vulns.",
+  "  casefile     Durable investigation ledger: cases, evidence, honest-PoC gates, exploit chains, reports.",
+  "               When: tracking findings/leads across turns — bug bounty, CTF, audit.",
+  "  cyberwf      Bounded swarm discovery pipeline coordinating the specialist subagents.",
+  "               When: /pentest swarm or a broad parallel audit; prefer lite/casefile for one target.",
+].join("\n");
+
 // ── Main extension ────────────────────────────────────────────────────
 
 export default function casefileExtension(pi: ExtensionAPI) {
@@ -1869,8 +1888,13 @@ ${formatCaseDetail(record)}`,
 
   pi.registerCommand("pentest", {
     description:
-      "Toggle casefile XP (offensive) mode. Bare /pentest and /pentest on select SWARM, the bounded multi-agent workflow. LITE keeps XP single-agent. OFF (default) keeps context quiet for normal dev work. Usage: /pentest [on|lite|swarm|off]",
+      "Toggle casefile XP (offensive) mode and list the security-review skills. Bare /pentest and /pentest on select SWARM, the bounded multi-agent workflow. LITE keeps XP single-agent. OFF (default) keeps context quiet for normal dev work. Usage: /pentest [on|lite|swarm|off|-h]",
     handler: async (args, ctx) => {
+      const arg = (args ?? "").trim().toLowerCase();
+      if (arg === "-h" || arg === "--help" || arg === "help" || arg === "?") {
+        ctx.ui.notify(PENTEST_HELP, "info");
+        return;
+      }
       const next = parseXpModeArg(args ?? "", readXpMode());
       writeXpMode(next);
       // Re-enabling after a mid-session /pentest off must re-inject the workflow
