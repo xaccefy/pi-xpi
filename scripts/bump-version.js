@@ -34,6 +34,20 @@ function nextVersion(version) {
   return `${major}.${minor}.${patch}`;
 }
 
+function promoteChangelog(text, prev, next) {
+  if (!/^##\s*\[Unreleased\]/im.test(text)) return null;
+  const date = new Date().toISOString().slice(0, 10);
+  let out = text.replace(/^##\s*\[Unreleased\].*$/im, `## [Unreleased]\n\n## [${next}] - ${date}`);
+  // Retarget the Unreleased compare link and add one for the new version, if present.
+  out = out.replace(/^\[Unreleased\]:\s*(\S+)$/im, (line, url) => {
+    const at = url.indexOf("/compare/");
+    if (at === -1) return line;
+    const base = url.slice(0, at);
+    return `[Unreleased]: ${base}/compare/v${next}...HEAD\n[${next}]: ${base}/compare/v${prev}...v${next}`;
+  });
+  return out;
+}
+
 const format = (data) => `${JSON.stringify(data, null, "  ")}\n`;
 const rootDir = process.cwd();
 const rootPath = join(rootDir, "package.json");
@@ -120,6 +134,14 @@ if (catalogText !== null) {
     path: catalogPath,
     content: catalogText.replaceAll(`"version": "${current}"`, `"version": "${next}"`),
   });
+}
+
+// Keep a Changelog: promote [Unreleased] to the new version so the GitHub Release
+// workflow can lift the dated section straight into the release notes.
+const changelogPath = join(rootDir, "CHANGELOG.md");
+if (existsSync(changelogPath)) {
+  const promoted = promoteChangelog(readFileSync(changelogPath, "utf8"), current, next);
+  if (promoted) writes.push({ path: changelogPath, content: promoted });
 }
 
 const temporaryPaths = [];

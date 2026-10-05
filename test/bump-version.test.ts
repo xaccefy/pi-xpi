@@ -61,4 +61,39 @@ describe("bump-version", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("promotes the CHANGELOG [Unreleased] section and retargets its links", () => {
+    const dir = makeRepo("0.9.5");
+    writeFileSync(
+      join(dir, "CHANGELOG.md"),
+      [
+        "# Changelog",
+        "",
+        "## [Unreleased]",
+        "",
+        "### Added",
+        "- a new thing",
+        "",
+        "## [0.9.5] - 2026-10-04",
+        "",
+        "[Unreleased]: https://github.com/LaansDole/pi-pentest/compare/v0.9.5...HEAD",
+        "[0.9.5]: https://github.com/LaansDole/pi-pentest/compare/v0.9.4...v0.9.5",
+        "",
+      ].join("\n"),
+    );
+    try {
+      const res = run(dir);
+      assert.equal(res.status, 0, res.stderr);
+      const cl = readFileSync(join(dir, "CHANGELOG.md"), "utf8");
+      assert.match(cl, /## \[Unreleased\]/);
+      assert.match(cl, /## \[0\.9\.6\] - \d{4}-\d{2}-\d{2}/);
+      // The prior Unreleased body moved under the new dated version.
+      assert.match(cl, /## \[0\.9\.6\][\s\S]*- a new thing/);
+      // Links retargeted: Unreleased compares from the new tag; a version link is added.
+      assert.match(cl, /\[Unreleased\]: \S+\/compare\/v0\.9\.6\.\.\.HEAD/);
+      assert.match(cl, /\[0\.9\.6\]: \S+\/compare\/v0\.9\.5\.\.\.v0\.9\.6/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

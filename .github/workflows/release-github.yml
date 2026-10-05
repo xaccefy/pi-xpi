@@ -83,7 +83,7 @@ jobs:
             echo "Tag v${VERSION} already exists"
             exit 1
           fi
-          git add package.json plugin.json bun.lock dist packages/*/package.json .omp-plugin/marketplace.json
+          git add package.json plugin.json bun.lock dist packages/*/package.json .omp-plugin/marketplace.json CHANGELOG.md
           git diff --cached --quiet && { echo "Version bump produced no changes"; exit 1; }
           git commit -m "chore(release): v${VERSION}"
           git tag "v${VERSION}"
@@ -109,16 +109,51 @@ jobs:
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Extract release notes from CHANGELOG
+        id: notes
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          notes_file="${RUNNER_TEMP}/release-notes.md"
+          : > "$notes_file"
+          if [ -f CHANGELOG.md ]; then
+            awk -v ver="${TAG#v}" '
+              index($0, "## [" ver "]") == 1 { grab = 1; next }
+              grab && (index($0, "## [") == 1 || /^\[[^][]+\]: /) { exit }
+              grab { print }
+            ' CHANGELOG.md > "$notes_file"
+          fi
+          if grep -q '[^[:space:]]' "$notes_file" 2>/dev/null; then
+            echo "Using the CHANGELOG section for ${TAG}:"
+            cat "$notes_file"
+            {
+              echo "have_notes=true"
+              echo "file=${notes_file}"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "No CHANGELOG section for ${TAG}; falling back to generated notes."
+            echo "have_notes=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.tag.outputs.tag }}
           TARBALL: ${{ steps.pack.outputs.tarball }}
           SHA: ${{ steps.tag.outputs.sha }}
+          HAVE_NOTES: ${{ steps.notes.outputs.have_notes }}
+          NOTES_FILE: ${{ steps.notes.outputs.file }}
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$TARBALL" --clobber
+          elif [ "$HAVE_NOTES" = "true" ]; then
+            gh release create "$TAG" "$TARBALL" \
+              --title "$TAG" \
+              --notes-file "$NOTES_FILE" \
+              --generate-notes \
+              --target "$SHA"
           else
             gh release create "$TAG" "$TARBALL" \
               --title "$TAG" \
