@@ -11,6 +11,10 @@ workflow lifts the matching section into the release notes.
 
 ## [Unreleased]
 
+### Added
+
+- `todo` `clear` accepts an optional `status` (e.g. `completed`) to drop only finished tasks, keeping ids monotonic and scrubbing their `blockedBy` links.
+
 ## [0.9.7] - 2026-10-05
 
 ### Added

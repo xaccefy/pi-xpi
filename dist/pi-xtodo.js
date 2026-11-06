@@ -4106,7 +4106,7 @@ var TodoParamsSchema = exports_typebox.Object({
   activeForm: exports_typebox.Optional(exports_typebox.String({ description: "Spinner label while status is in_progress" })),
   status: exports_typebox.Optional(exports_typebox.String({
     enum: ["pending", "in_progress", "completed", "deleted"],
-    description: "Target status (update) or list filter (list)"
+    description: "Target status (update), list filter (list), or only status to remove (clear)"
   })),
   blockedBy: exports_typebox.Optional(exports_typebox.Array(exports_typebox.Number(), { description: "Initial blockedBy ids (create only)" })),
   addBlockedBy: exports_typebox.Optional(exports_typebox.Array(exports_typebox.Number(), { description: "Task ids to add to blockedBy (update)" })),
@@ -4423,8 +4423,19 @@ function applyMutation(state, action2, params) {
       scrubBlockedBy(tasks, id);
       return { state: { tasks, nextId }, text: `Deleted #${id}: ${tasks[idx].subject}` };
     }
-    case "clear":
-      return { state: freshState(), text: `Cleared ${tasks.length} tasks` };
+    case "clear": {
+      if (!params.status)
+        return { state: freshState(), text: `Cleared ${tasks.length} tasks` };
+      const kept = tasks.filter((t) => t.status !== params.status);
+      for (const t of tasks)
+        if (t.status === params.status)
+          scrubBlockedBy(kept, t.id);
+      const n = tasks.length - kept.length;
+      return {
+        state: { tasks: kept, nextId },
+        text: `Cleared ${n} ${params.status} task${n === 1 ? "" : "s"}`
+      };
+    }
   }
 }
 var STATUS_GLYPH = {
