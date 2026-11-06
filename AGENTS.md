@@ -1,6 +1,6 @@
 # Pi Pentest agent notes
 
-Pi Pentest (`@laansdole/pi-pentest`) is LaansDole's fork of the archived `xaccefy/pi-xpi`, a Bun/TypeScript workspace of security tools for Pi Agent and OMP: casefile tracking, web/exploit lookup, and todos. The root package is an umbrella. Development and tests run against the TypeScript sources in `packages/*/src`, but the **distributed** plugin loads bundled extensions from committed `dist/*.js` (built by `scripts/build-extensions.ts` / `bun run build`): the `pi`/`omp` manifest points at `dist/` so OMP marketplace installs — which only symlink and never run `bun install` — get self-contained extensions. Keep `dist/` current (CI rebuilds and fails on drift).
+Pi Pentest (`@laansdole/pi-pentest`) is LaansDole's fork of `xaccefy/pi-xpi`, a Bun/TypeScript workspace of security tools for Pi Agent and OMP: casefile tracking, web/exploit lookup, and todos. The root package is an umbrella. Development and tests run against the TypeScript sources in `packages/*/src`, but the **distributed** plugin loads bundled extensions from committed `dist/*.js` (built by `scripts/build-extensions.ts` / `bun run build`): the `pi`/`omp` manifest points at `dist/` so OMP marketplace installs — which only symlink and never run `bun install` — get self-contained extensions. Keep `dist/` current (CI rebuilds and fails on drift); build it with Bun 1.3 (`bunx bun@1.3 scripts/build-extensions.ts`), because newer Bun emits different bundles for every extension.
 
 ## Layout
 
