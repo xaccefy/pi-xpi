@@ -12,7 +12,7 @@
 
 ## What it is
 
-Pi Pentest turns the Pi agent into a security researcher: a case ledger with enforced gates, real exploit-technique grounding, web lookup, fast code search, and a pipeline that keeps findings honest. This fork continues the archived [pi-xpi upstream](https://github.com/xaccefy/pi-xpi).
+Pi Pentest turns the Pi agent into a security researcher: a case ledger with enforced gates, real exploit-technique grounding, web lookup, fast code search, and a pipeline that keeps findings honest. This fork continues [pi-xpi upstream](https://github.com/xaccefy/pi-xpi).
 
 - **Casefile** — hypothesis → investigating → confirmed → reported, with gates at every step
 - **Machine-owned PoC gates** — zero exit is necessary but never proof: direct-response findings require nonce-bound body evidence plus a DNS-pinned, conclusive `target_only` replay against an operator-approved control; reflection-capable requests can add a harness-generated target-only canary; only the main agent may make the semantic decision and commit phase 2
