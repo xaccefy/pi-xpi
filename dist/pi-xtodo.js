@@ -26,8 +26,7 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { DynamicBorder, keyText } from "@earendil-works/pi-coding-agent";
-import { Container, Text, truncateToWidth } from "@earendil-works/pi-tui";
+import { keyText } from "@earendil-works/pi-coding-agent";
 
 // node_modules/.bun/typebox@1.1.38/node_modules/typebox/build/system/memory/memory.mjs
 var exports_memory = {};
@@ -4092,6 +4091,98 @@ __export(exports_typebox, {
   Array: () => _Array_,
   Any: () => Any
 });
+// packages/pi-shared/src/tui.ts
+var ESC = /\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/y;
+var RESET = "\x1B[0m";
+function charWidth(cp) {
+  if (cp < 32 || cp >= 127 && cp < 160 || cp >= 768 && cp < 880 || cp === 8205)
+    return 0;
+  if (cp >= 4352 && cp <= 4447 || cp >= 11904 && cp <= 42191 || cp >= 44032 && cp <= 55203 || cp >= 63744 && cp <= 64255 || cp >= 65072 && cp <= 65103 || cp >= 65280 && cp <= 65376 || cp >= 65504 && cp <= 65510 || cp >= 127744 && cp <= 129791 || cp >= 131072 && cp <= 262141)
+    return 2;
+  return 1;
+}
+function splitLine(line, width, truncate) {
+  const rows = [];
+  let row = "";
+  let col = 0;
+  let style = "";
+  let i = 0;
+  while (i < line.length) {
+    ESC.lastIndex = i;
+    const m = ESC.exec(line);
+    if (m) {
+      row += m[0];
+      if (m[0].endsWith("m"))
+        style = m[0] === RESET || m[0] === "\x1B[m" ? "" : style + m[0];
+      i += m[0].length;
+      continue;
+    }
+    const cp = line.codePointAt(i);
+    const ch = String.fromCodePoint(cp);
+    const w = charWidth(cp);
+    if (col + w > width) {
+      if (truncate)
+        return [row + (style ? RESET : "")];
+      rows.push(row + (style ? RESET : ""));
+      row = style;
+      col = 0;
+    }
+    row += ch;
+    col += w;
+    i += ch.length;
+  }
+  rows.push(row);
+  return rows;
+}
+function truncateToWidth(s, width) {
+  return splitLine(s, Math.max(0, width), true)[0] ?? "";
+}
+
+class Text {
+  text;
+  padX;
+  padY;
+  constructor(text, padX = 1, padY = 1) {
+    this.text = text;
+    this.padX = padX;
+    this.padY = padY;
+  }
+  render(width) {
+    const inner = Math.max(1, width - this.padX * 2);
+    const pad = " ".repeat(this.padX);
+    const blank = Array.from({ length: this.padY }, () => "");
+    const body = this.text.replace(/\t/g, "   ").split(`
+`).flatMap((l) => splitLine(l, inner, false)).map((l) => pad + l);
+    return [...blank, ...body, ...blank];
+  }
+  invalidate() {}
+}
+
+class Container {
+  children = [];
+  addChild(child) {
+    this.children.push(child);
+  }
+  render(width) {
+    return this.children.flatMap((c) => c.render(width));
+  }
+  invalidate() {
+    for (const c of this.children)
+      c.invalidate();
+  }
+}
+
+class Border {
+  color;
+  constructor(color = (s) => s) {
+    this.color = color;
+  }
+  render(width) {
+    return [this.color("─".repeat(Math.max(1, width)))];
+  }
+  invalidate() {}
+}
+
 // packages/pi-xtodo/index.ts
 var TOOL_NAME = "todo";
 var TOOL_LABEL = "Todo";
@@ -4468,7 +4559,7 @@ async function showTodosOverlay(ctx, tasks) {
   try {
     await ctx.ui.custom((_tui, theme, _kb, done) => {
       const container = new Container;
-      container.addChild(new DynamicBorder((s) => theme.fg("accent", s)));
+      container.addChild(new Border((s) => theme.fg("accent", s)));
       container.addChild(new Text(theme.fg("accent", theme.bold("Todo")) + theme.fg("dim", ` — ${active.length} active · ${completed.length} completed`), 1, 0));
       if (ordered.length === 0) {
         container.addChild(new Text(theme.fg("dim", "No tasks"), 1, 0));
@@ -4477,7 +4568,7 @@ async function showTodosOverlay(ctx, tasks) {
           container.addChild(new Text(taskLine(t, theme), 1, 0));
       }
       container.addChild(new Text(theme.fg("dim", "esc/q/enter to close"), 1, 0));
-      container.addChild(new DynamicBorder((s) => theme.fg("accent", s)));
+      container.addChild(new Border((s) => theme.fg("accent", s)));
       return {
         render: (w) => container.render(w),
         invalidate: () => container.invalidate(),

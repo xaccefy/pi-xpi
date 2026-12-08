@@ -7,9 +7,9 @@
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Text } from "@earendil-works/pi-tui";
 import { CookieJar } from "tough-cookie";
 import { Type } from "typebox";
+import { Text } from "../../pi-shared/src/tui.ts";
 import {
   assertPublicDns,
   assertPublicHttpUrl,

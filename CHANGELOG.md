@@ -15,6 +15,10 @@ workflow lifts the matching section into the release notes.
 
 - `todo` `clear` accepts an optional `status` (e.g. `completed`) to drop only finished tasks, keeping ids monotonic and scrubbing their `blockedBy` links.
 
+### Fixed
+
+- Extensions load again on omp 19.4+, which no longer provides `@earendil-works/pi-tui`: tool renderers and the `/casefile` and `/todos` overlays now draw with built-in row objects that work in both omp and upstream Pi.
+
 ## [0.9.7] - 2026-10-05
 
 ### Added

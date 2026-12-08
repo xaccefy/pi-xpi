@@ -9,7 +9,7 @@
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Text } from "@earendil-works/pi-tui";
+import { Text } from "../../pi-shared/src/tui.ts";
 import { context7Tool } from "./context7.ts";
 import { deepwikiTool } from "./deepwiki.ts";
 import exploitSearchExtension from "./exploitsearch.ts";

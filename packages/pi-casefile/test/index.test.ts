@@ -34,18 +34,6 @@ mock.module("typebox", () => ({
   },
 }));
 
-mock.module("@earendil-works/pi-tui", () => ({
-  Text: class Text {
-    constructor(
-      public text: string,
-      public x: number,
-      public y: number,
-    ) {}
-  },
-  matchesKey: (data: string, key: string) => data === key,
-  truncateToWidth: (value: string, width: number) => value.slice(0, width),
-}));
-
 // NOTE: Do NOT mock poc-runner.ts here — mock.module() is process-global in Bun
 // and would replace the real runPoc for every test file in the same run.
 // Instead we create a real temp PoC script in beforeEach and pass local:true.

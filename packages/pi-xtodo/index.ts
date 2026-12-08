@@ -15,9 +15,9 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { DynamicBorder, type ExtensionAPI, keyText } from "@earendil-works/pi-coding-agent";
-import { Container, Text, truncateToWidth } from "@earendil-works/pi-tui";
+import { type ExtensionAPI, keyText } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
+import { Border, Container, Text, truncateToWidth } from "../pi-shared/src/tui.ts";
 
 // ---------------------------------------------------------------------------
 // Identity
@@ -496,7 +496,7 @@ async function showTodosOverlay(ctx: any, tasks: Task[]): Promise<void> {
       // biome-ignore lint/suspicious/noExplicitAny: host-provided values
       (_tui: any, theme: any, _kb: any, done: (v: null) => void) => {
         const container = new Container();
-        container.addChild(new DynamicBorder((s: string) => theme.fg("accent", s)));
+        container.addChild(new Border((s: string) => theme.fg("accent", s)));
         container.addChild(
           new Text(
             theme.fg("accent", theme.bold("Todo")) +
@@ -511,7 +511,7 @@ async function showTodosOverlay(ctx: any, tasks: Task[]): Promise<void> {
           for (const t of ordered) container.addChild(new Text(taskLine(t, theme), 1, 0));
         }
         container.addChild(new Text(theme.fg("dim", "esc/q/enter to close"), 1, 0));
-        container.addChild(new DynamicBorder((s: string) => theme.fg("accent", s)));
+        container.addChild(new Border((s: string) => theme.fg("accent", s)));
         return {
           render: (w: number) => container.render(w),
           invalidate: () => container.invalidate(),

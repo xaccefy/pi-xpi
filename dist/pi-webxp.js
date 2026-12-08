@@ -23968,8 +23968,68 @@ var require_eventsource = __commonJS((exports, module3) => {
   };
 });
 
-// packages/pi-webxp/src/index.ts
-import { Text as Text4 } from "@earendil-works/pi-tui";
+// packages/pi-shared/src/tui.ts
+var ESC = /\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/y;
+var RESET = "\x1B[0m";
+function charWidth(cp) {
+  if (cp < 32 || cp >= 127 && cp < 160 || cp >= 768 && cp < 880 || cp === 8205)
+    return 0;
+  if (cp >= 4352 && cp <= 4447 || cp >= 11904 && cp <= 42191 || cp >= 44032 && cp <= 55203 || cp >= 63744 && cp <= 64255 || cp >= 65072 && cp <= 65103 || cp >= 65280 && cp <= 65376 || cp >= 65504 && cp <= 65510 || cp >= 127744 && cp <= 129791 || cp >= 131072 && cp <= 262141)
+    return 2;
+  return 1;
+}
+function splitLine(line, width, truncate) {
+  const rows = [];
+  let row = "";
+  let col = 0;
+  let style = "";
+  let i = 0;
+  while (i < line.length) {
+    ESC.lastIndex = i;
+    const m = ESC.exec(line);
+    if (m) {
+      row += m[0];
+      if (m[0].endsWith("m"))
+        style = m[0] === RESET || m[0] === "\x1B[m" ? "" : style + m[0];
+      i += m[0].length;
+      continue;
+    }
+    const cp = line.codePointAt(i);
+    const ch = String.fromCodePoint(cp);
+    const w = charWidth(cp);
+    if (col + w > width) {
+      if (truncate)
+        return [row + (style ? RESET : "")];
+      rows.push(row + (style ? RESET : ""));
+      row = style;
+      col = 0;
+    }
+    row += ch;
+    col += w;
+    i += ch.length;
+  }
+  rows.push(row);
+  return rows;
+}
+class Text {
+  text;
+  padX;
+  padY;
+  constructor(text, padX = 1, padY = 1) {
+    this.text = text;
+    this.padX = padX;
+    this.padY = padY;
+  }
+  render(width) {
+    const inner = Math.max(1, width - this.padX * 2);
+    const pad = " ".repeat(this.padX);
+    const blank = Array.from({ length: this.padY }, () => "");
+    const body = this.text.replace(/\t/g, "   ").split(`
+`).flatMap((l) => splitLine(l, inner, false)).map((l) => pad + l);
+    return [...blank, ...body, ...blank];
+  }
+  invalidate() {}
+}
 
 // node_modules/.bun/typebox@1.1.38/node_modules/typebox/build/system/memory/memory.mjs
 var exports_memory = {};
@@ -28427,7 +28487,6 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { Text } from "@earendil-works/pi-tui";
 var PREVIEW_IS_API = "https://api.preview.is/search";
 var ExploitSearchSchema = exports_typebox.Object({
   query: exports_typebox.String({
@@ -28596,9 +28655,6 @@ function exploitSearchExtension(pi) {
     }
   });
 }
-
-// packages/pi-webxp/src/httprequest.ts
-import { Text as Text2 } from "@earendil-works/pi-tui";
 
 // node_modules/.bun/tldts@7.4.10/node_modules/tldts/dist/cjs/index.js
 function shareSameDomainSuffix(hostname, vhost) {
@@ -31481,11 +31537,11 @@ ${responseBody}`;
     renderCall(args, theme) {
       const method = args.method || "GET";
       const url = args.url || "";
-      return new Text2(theme.fg("toolTitle", theme.bold("HTTP req ")) + theme.fg("dim", method) + " " + theme.fg("dim", url), 0, 0);
+      return new Text(theme.fg("toolTitle", theme.bold("HTTP req ")) + theme.fg("dim", method) + " " + theme.fg("dim", url), 0, 0);
     },
     renderResult(result, { expanded }, theme, context) {
       if (context.isError)
-        return new Text2(theme.fg("error", "✗ HTTP failed"), 0, 0);
+        return new Text(theme.fg("error", "✗ HTTP failed"), 0, 0);
       const details = result.details;
       const status = details?.status ?? 0;
       const method = details?.method || "GET";
@@ -31496,9 +31552,9 @@ ${responseBody}`;
       if (details?.bodyTruncated)
         baseText += theme.fg("muted", " (truncated)");
       if (expanded)
-        return new Text2(`${baseText}
+        return new Text(`${baseText}
 ${result.content[0]?.text || ""}`, 0, 0);
-      return new Text2(baseText, 0, 0);
+      return new Text(baseText, 0, 0);
     }
   });
   pi.on("session_shutdown", () => {
@@ -31509,7 +31565,6 @@ ${result.content[0]?.text || ""}`, 0, 0);
 // packages/pi-webxp/src/websearch.ts
 import { spawn, spawnSync } from "node:child_process";
 import { createRequire as createRequire2 } from "node:module";
-import { Text as Text3 } from "@earendil-works/pi-tui";
 function isTransientHttpStatus(status) {
   return status === 408 || status === 429 || status >= 500;
 }
@@ -31755,17 +31810,17 @@ function websearchExtension(pi) {
     renderResult(result, { expanded }, theme, context) {
       const details = result.details;
       if (context.isError) {
-        return new Text3(theme.fg("error", "✗ Web Search failed"), 0, 0);
+        return new Text(theme.fg("error", "✗ Web Search failed"), 0, 0);
       }
       const results = details?.results || [];
       const query = details?.query || "";
       const baseText = theme.fg("success", "✓") + theme.fg("toolTitle", " Web Search: ") + theme.fg("dim", `${results.length} results found for "${query}"`);
       if (expanded) {
         const text = result.content[0]?.text || "";
-        return new Text3(`${baseText}
+        return new Text(`${baseText}
 ${text}`, 0, 0);
       }
-      return new Text3(baseText, 0, 0);
+      return new Text(baseText, 0, 0);
     }
   });
   pi.registerTool({
@@ -31819,7 +31874,7 @@ ${text}`, 0, 0);
     renderResult(result, { expanded }, theme, context) {
       const details = result.details;
       if (context.isError) {
-        return new Text3(theme.fg("error", "✗ Web Fetch failed"), 0, 0);
+        return new Text(theme.fg("error", "✗ Web Fetch failed"), 0, 0);
       }
       const url = details?.url || "";
       const text = result.content[0]?.text || "";
@@ -31827,10 +31882,10 @@ ${text}`, 0, 0);
       const renderedNote = details?.renderedBy ? " (browser-rendered)" : "";
       const baseText = theme.fg("success", "✓") + theme.fg("toolTitle", " Web Fetch: ") + theme.fg("dim", `Fetched ${textLength} characters from "${url}"${renderedNote}`);
       if (expanded) {
-        return new Text3(`${baseText}
+        return new Text(`${baseText}
 ${text}`, 0, 0);
       }
-      return new Text3(baseText, 0, 0);
+      return new Text(baseText, 0, 0);
     }
   });
   pi.on("session_start", async () => {
@@ -31865,14 +31920,14 @@ function piWebxp(pi) {
         }
       },
       renderCall(args, theme) {
-        return new Text4(theme.fg("toolTitle", theme.bold(`${tool.label} `)) + theme.fg("dim", args[callArg] ?? ""), 0, 0);
+        return new Text(theme.fg("toolTitle", theme.bold(`${tool.label} `)) + theme.fg("dim", args[callArg] ?? ""), 0, 0);
       },
       renderResult(result, _options, theme, context) {
         if (context.isError) {
-          return new Text4(theme.fg("error", `✗ ${tool.label} failed`), 0, 0);
+          return new Text(theme.fg("error", `✗ ${tool.label} failed`), 0, 0);
         }
         const details = result.details;
-        return new Text4(theme.fg("success", `✓ ${noun} `) + theme.fg("muted", details?.[resultKey] ?? ""), 0, 0);
+        return new Text(theme.fg("success", `✓ ${noun} `) + theme.fg("muted", details?.[resultKey] ?? ""), 0, 0);
       }
     });
   }
